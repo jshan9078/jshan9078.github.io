@@ -58,7 +58,7 @@ const experiences: Experience[] = [
     description: "YC S24 — Infra, Product, DevEx.",
     highlights: [
       "Worked on at-scale automated testing and production monitoring for voice agents.",
-      "Built eval systems for measuring impact of prompt and pipeline changes.",
+      "Reduced heap and overall memory usage in the Temporal-based LLM execution engine.",
       "Designed automated security auditor that identifies and squashes CVEs in Docker containers enabling SOC2 compliance.",
     ],
     contract: "Internship",
@@ -94,7 +94,7 @@ const experiences: Experience[] = [
     slug: "aceteam",
     company: "AceTeam AI",
     description:
-      "Worked with clients to build ReAct agents and document processing workflows for legal, healthcare, and other businesses.",
+      "Built ReAct agents and document processing workflows for legal, healthcare, and other domains.",
     highlights: [
       "Boosted RAG search accuracy ~45% with a hybrid pipeline combining knowledge graphs and embeddings.",
     ],
