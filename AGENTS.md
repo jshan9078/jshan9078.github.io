@@ -14,7 +14,7 @@
 - `--ink-tertiary: #555555` (darker gray for tertiary/hints)
 
 ### Typography
-- **Geist only.** Loaded from Fontshare CDN (`f[]=geist`).
+- **Geist only.** Self-hosted variable fonts in `/public/fonts/` (upright and italic, from Vercel's Geist v1.10.0, OFL), declared with `@font-face` at the top of `src/index.css` and preloaded in `index.html`.
 - Single font family for all text hierarchy (display, heading, body).
 - No fallback to system fonts except as emergency backup.
 
@@ -46,7 +46,7 @@
 | Styling | Plain CSS (no Tailwind, no CSS-in-JS) |
 | Animation | Framer Motion (page transitions only) |
 | Markdown | react-markdown (project descriptions) |
-| Font | Geist via Fontshare CDN |
+| Font | Geist, self-hosted in `/public/fonts/` |
 
 ---
 

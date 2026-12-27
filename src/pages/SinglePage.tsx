@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import BaseData from "@/data/base";
 import Assets from "@/data/assets";
 import ExperienceData from "@/data/experience";
+import Emphasis from "@/components/Emphasis";
 import ProjectsData from "@/data/projects";
 import { getDownloads } from "@/data/downloads";
 import { blogs } from "@/data/blogs";
@@ -173,7 +174,7 @@ export default function SinglePage() {
                 <strong>SWE @ Tesla</strong>
               </span>
             </span>
-            <span>Focused on agentic harnesses, post-training, and evals</span>
+            <span>Interested in evals, agentic harnesses, and post-training.</span>
           </div>
 
           <div className="hero__social-links">
@@ -231,7 +232,20 @@ export default function SinglePage() {
               <div className="experience-item__period">
                 {formatPeriod(exp.period.from, exp.period.to)}
               </div>
-              <h2 className="experience-item__company">{exp.company}</h2>
+              <h2 className="experience-item__company">
+                {exp.links[0] ? (
+                  <a
+                    href={exp.links[0].to}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="experience-item__company-link"
+                  >
+                    {exp.company}
+                  </a>
+                ) : (
+                  exp.company
+                )}
+              </h2>
               <div className="experience-item__role">{exp.name}</div>
               {exp.location && (
                 <div className="experience-item__location">{exp.location}</div>
@@ -244,7 +258,9 @@ export default function SinglePage() {
               {exp.highlights && exp.highlights.length > 0 && (
                 <ul className="experience-item__highlights">
                   {exp.highlights.map((h, i) => (
-                    <li key={i}>{h}</li>
+                    <li key={i}>
+                      <Emphasis text={h} />
+                    </li>
                   ))}
                 </ul>
               )}

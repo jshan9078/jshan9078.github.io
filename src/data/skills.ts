@@ -14,6 +14,13 @@ const defineSkill = (
 });
 
 const skills: Skill[] = [
+  defineSkill("evals", "Evals", Assets.Unknown, "black"),
+  defineSkill("agent-harness", "Agent Harnesses", Assets.Unknown, "black"),
+  defineSkill("agent-memory", "Agent Memory", Assets.Unknown, "black"),
+  defineSkill("voice-agents", "Voice Agents", Assets.Unknown, "black"),
+  defineSkill("static-analysis", "Static Analysis", Assets.Unknown, "black"),
+  defineSkill("rag", "RAG", Assets.Unknown, "black"),
+  defineSkill("knowledge-graphs", "Knowledge Graphs", Assets.Unknown, "black"),
   defineSkill("ts", "TypeScript", Assets.TypeScript, "blue"),
   defineSkill("golang", "Go", Assets.Go, "cyan"),
   defineSkill("js", "JavaScript", Assets.JavaScript, "yellow"),

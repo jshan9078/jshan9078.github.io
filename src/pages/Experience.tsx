@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import ExperienceData from '@/data/experience';
+import Emphasis from "@/components/Emphasis";
 
 function formatPeriod(from: Date, to?: Date): string {
   const fmt = (d: Date) =>
@@ -79,7 +80,20 @@ export default function Experience() {
             <div className="experience-item__period">
               {formatPeriod(exp.period.from, exp.period.to)}
             </div>
-            <h2 className="experience-item__company">{exp.company}</h2>
+            <h2 className="experience-item__company">
+              {exp.links[0] ? (
+                <a
+                  href={exp.links[0].to}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="experience-item__company-link"
+                >
+                  {exp.company}
+                </a>
+              ) : (
+                exp.company
+              )}
+            </h2>
             <div className="experience-item__role">{exp.name}</div>
             {exp.location && (
               <div className="experience-item__location">{exp.location}</div>
@@ -90,7 +104,9 @@ export default function Experience() {
             {exp.highlights && exp.highlights.length > 0 && (
               <ul className="experience-item__highlights">
                 {exp.highlights.map((h, i) => (
-                  <li key={i}>{h}</li>
+                  <li key={i}>
+                    <Emphasis text={h} />
+                  </li>
                 ))}
               </ul>
             )}
