@@ -52,7 +52,7 @@ export default function Experience() {
   }, []);
 
   return (
-    <div className="experience-page" ref={timelineRef}>
+    <div className="experience-page tex2jax_ignore" ref={timelineRef}>
       <motion.div
         className="experience-page__header reveal"
         initial={{ opacity: 0, y: 30 }}

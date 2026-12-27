@@ -221,7 +221,7 @@ export default function SinglePage() {
         </div>
       </section>
 
-      <section id="experience" className="experience-page">
+      <section id="experience" className="experience-page tex2jax_ignore">
         <div className="experience-page__header">
           <h1 className="section-title">Experience</h1>
         </div>
