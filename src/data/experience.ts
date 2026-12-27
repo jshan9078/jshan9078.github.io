@@ -100,7 +100,7 @@ const experiences: Experience[] = [
     ],
     contract: "Internship",
     type: "Software Development",
-    location: "Waterloo, ON",
+    location: "Toronto, ON",
     period: { from: new Date(2024, 4, 1), to: new Date(2024, 7, 1) },
     skills: getSkills("rag", "knowledge-graphs", "PostgreSQL", "langchain", "ts"),
     name: "Software Engineering Intern",
