@@ -1,5 +1,6 @@
 import { useLayoutEffect } from "react";
 import Nav from "./components/Nav";
+import TexturedBackground from "./components/TexturedBackground";
 import SinglePage from "./pages/SinglePage";
 import ProjectDetail from "./pages/ProjectDetail";
 import AgentsPage from "./pages/AgentsPage";
@@ -30,6 +31,7 @@ function ScrollManager() {
 function AppContent() {
   return (
     <div className="main">
+      <TexturedBackground />
       <Nav />
       <Routes>
         <Route path="/" element={<SinglePage />} />

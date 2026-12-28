@@ -24,7 +24,7 @@
 
 :root {
   --bg: #0a0a0a;
-  --bg-elevated: #0a0a0a;
+  --bg-elevated: rgba(255, 255, 255, 0.04);
   --bg-deep: #0a0a0a;
   --ink: #ffffff;
   --ink-secondary: #888888;
@@ -77,6 +77,25 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.textured-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-slow, 600ms) ease;
+}
+
+/* The nav's own copy of the background: same pixels as the page canvas at
+   that spot, so content scrolling under the nav is hidden without a seam. */
+.textured-bg--inset {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
 ::selection {
   background: var(--accent);
   color: var(--bg);
@@ -87,7 +106,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -137,8 +156,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--bg);
-  backdrop-filter: blur(10px);
+  background: transparent;
 }
 
 .nav__container {
@@ -203,7 +221,9 @@ img {
   left: 0;
   right: 0;
   bottom: 0;
-  background: var(--bg);
+  background: transparent;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -540,7 +560,7 @@ img {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--bg);
+  background: transparent;
   border: 2px solid var(--ink);
   transition: all var(--transition-base);
 }
@@ -668,13 +688,13 @@ img {
   gap: var(--space-md);
   padding: var(--space-lg) 0;
   border: 1px solid transparent;
-  background: linear-gradient(135deg, var(--bg) 0%, var(--bg) 100%);
+  background: transparent;
   transition: background 0.3s ease;
   position: relative;
 }
 
 .project-card:hover {
-  background: linear-gradient(135deg, var(--bg) 0%, var(--bg-elevated) 100%);
+  background: transparent;
 }
 
 .project-card__header {
@@ -1047,7 +1067,7 @@ img {
 
 .project-detail__name {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 8vw, 6rem);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
   font-weight: 300;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -2128,7 +2148,7 @@ img {
   border: 1px solid #1c1c1c;
   border-radius: 10px;
   overflow: hidden;
-  background: #0a0a0a;
+  background: transparent;
 }
 .bench-3d__tip {
   position: absolute;

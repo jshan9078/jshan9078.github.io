@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import TexturedBackground from "./TexturedBackground";
 
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -39,6 +40,7 @@ export default function Nav() {
   return (
     <>
       <nav className="nav">
+        <TexturedBackground region="inset" />
         <div className="nav__container">
           <a href="/" className="nav__logo">
             JS
