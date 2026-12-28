@@ -106,6 +106,7 @@ export default function Nav() {
         </div>
       </nav>
       <div className={`nav__mobile-menu ${menuOpen ? "open" : ""}`}>
+        {menuOpen && <TexturedBackground region="inset" />}
         <a
           href="/#home"
           className="nav__link"

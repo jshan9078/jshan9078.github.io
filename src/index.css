@@ -221,9 +221,10 @@ img {
   left: 0;
   right: 0;
   bottom: 0;
-  background: transparent;
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
+  /* Opaque: its own canvas draws the same background, so page content
+     never shows through the open menu. */
+  background: var(--bg);
+  isolation: isolate;
   flex-direction: column;
   align-items: center;
   justify-content: center;
