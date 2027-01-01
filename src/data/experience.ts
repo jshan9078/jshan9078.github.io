@@ -85,7 +85,7 @@ const experiences: Experience[] = [
   {
     slug: "research",
     headline:
-      "Static analysis tool that maps codebases as graphs to improve retrieval time and token efficiency for coding agents",
+      "Static analysis tool that parses codebases into AST-based graphs, so coding agents retrieve context faster with fewer tokens",
     mark: "/logos/mono/waterloo.png",
     company: "University of Waterloo",
     description: "",
