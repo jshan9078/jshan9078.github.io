@@ -54,24 +54,16 @@ May 2024 to Aug 2024. Toronto, ON
 ## Projects
 
 - [Browser Automation CLI](https://jshan9078.github.io/projects/browser-cli): A Rust browser automation daemon and CLI providing persistent, authenticated web sessions and token-efficient page snapshots for coding agents.
-- [WebBench](https://jshan9078.github.io/projects/web-bench): A benchmark measuring how efficiently different LLMs drive a browser on real websites with respect to completion time, tokens used, and cost.
-- [On-Device SLMs for Vulnerability Detection](https://jshan9078.github.io/projects/slm-vulnerability-detection): Post-training on-device SLMs (rationale SFT + DPO) for C/C++ CWE vulnerability detection, benchmarked against a frontier model on synthetic and real-world code.
-- [ZeraBench](https://jshan9078.github.io/projects/zera-bench): A live nightly contest forecasting Pokemon TCG prices 7, 30 and 90 days out, pitting LightGBM against fine-tuned TimesFM and Chronos-2 foundation models.
-- [OpenCord](https://jshan9078.github.io/projects/opencord): A serverless Discord-to-AI bridge that runs persistent AI coding agent sessions and real-time SSE relays straight in chat threads.
+- [WebBench](https://jshan9078.github.io/projects/web-bench): A benchmark measuring how efficiently different LLMs drive a browser on websites with respect to completion time, accuracy, and cost.
+- [On-Device SLMs for Vulnerability Detection](https://jshan9078.github.io/projects/slm-vulnerability-detection): Post-training (SFT + DPO) LFM2.5-2.6B and Qwen-3.5-9B for C/C++ vulnerability detection, reaching parity with GPT-5.6 Luna at 1/3 the false positive rate.
+- [ZeraBench](https://jshan9078.github.io/projects/zera-bench): A live price forecasting benchmark for Pokemon cards, comparing time-series models (LoRA and full fine-tuning) with gradient-boosted decision trees.
+- [PSA Grade Estimator](https://jshan9078.github.io/projects/psa-grade-predictor): A deep learning model for automated PSA card grading using an asymmetric dual-branch CNN and ordinal regression.
 - [ROSS](https://jshan9078.github.io/projects/ross): ROSS makes visual art accessible to those with visual impairments by bridging visual ideas with touch, temperature and sound. Winner at Hack the North 2025.
-- [MicrogradCPP](https://jshan9078.github.io/projects/microgradcpp): A modular, high-performance C++ autograd engine and neural network library featuring dynamic backpropagation and normalized MSE training.
-- [PSA Grade Estimator](https://jshan9078.github.io/projects/psa-grade-predictor): A PyTorch deep learning model for automated PSA card grading using an asymmetric dual-branch CNN and ordinal regression.
+- [OpenCord](https://jshan9078.github.io/projects/opencord): A serverless Discord-to-AI bridge that runs persistent AI coding agent sessions and real-time SSE relays straight in chat threads.
 - [SoundTrack](https://jshan9078.github.io/projects/soundtrack): Backend and infra for smart glasses that choose music based on your mood (EEG data) and surroundings (via camera) powered by multimodal LLMs.
-- [PowerMap](https://jshan9078.github.io/projects/PowerMap): Tool for collecting vehicle data and using it to determine the best locations in a city to place EV chargers.
 - [Rex, the Dog](https://jshan9078.github.io/projects/rex-autonomous-robot): Rex is an autonomous pathfinding robot that helps those with blindness navigate. It has a built-in conversational agent to allow for communication with the user.
 - [Distributed Scraper](https://jshan9078.github.io/projects/distributed-scraper): Multi-purpose distributed web scraping framework on Google Kubernetes Engine with PostgreSQL work queue coordination; deployed via Terraform.
 - [Omniverse](https://jshan9078.github.io/projects/Omniverse): Omniverse is your live personal assistant 24/7. A user can create a variety of tutors targeted towards any topic they want.
-- [Ambience](https://jshan9078.github.io/projects/ambience): Web app that allows users to find the perfect background music to accompany their books/manga.
-- [InterView](https://jshan9078.github.io/projects/InterView): Web app that helps HR train recruiters to conduct more equitable and effective interviews.
-- [Telekinesis](https://jshan9078.github.io/projects/Telekinesis): A recreation of Pac-Man and Flappy Bird without the use of a keyboard and solely hand gestures.
-- [Serenity](https://jshan9078.github.io/projects/Serenity): Chrome extension for teachers to control speech speed during lessons. Students can also use Serenity as a practice tool.
-- [friended.](https://jshan9078.github.io/projects/friended): Web app that is a vector-based search engine to find teammates at hackathons similar to you.
-- [Grocery Run](https://jshan9078.github.io/projects/grocery): A website for users to find discounts at their local grocery stores and to determine their most cost-effective and time-efficient shopping trip.
 
 ## Blog
 
