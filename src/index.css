@@ -680,14 +680,6 @@ img {
 /* Padding, not gap, so the hover never drops out between rows. */
 .xp-item {
   padding: 1.125rem 0;
-  transition: opacity var(--transition-base);
-}
-
-/* Hovering a job quiets the others. */
-@media (hover: hover) {
-  .xp-list:has(.xp-item:hover) .xp-item:not(:hover) {
-    opacity: 0.35;
-  }
 }
 
 .xp-row {
@@ -721,6 +713,21 @@ img {
 
 .xp-role {
   display: block;
+}
+
+/* Hovering a job lights up its own gray text; the other rows stay as they are. */
+.xp-role,
+.xp-headline,
+.xp-period {
+  transition: color var(--transition-base);
+}
+
+@media (hover: hover) {
+  .xp-item:hover .xp-role,
+  .xp-item:hover .xp-headline,
+  .xp-item:hover .xp-period {
+    color: var(--ink);
+  }
 }
 
 .xp-fold {
@@ -793,7 +800,6 @@ img {
 
 .xp-headline {
   max-width: 30rem;
-  color: var(--ink);
   text-wrap: pretty;
 }
 
