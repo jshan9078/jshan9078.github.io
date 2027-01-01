@@ -5,6 +5,9 @@ import type { Experience } from "./types";
 const experiences: Experience[] = [
   {
     slug: "tesla",
+    headline:
+      "Multiplayer cloud coding agent, PR review bot, evals for Grok 5",
+    mark: "/logos/mono/tesla.svg",
     company: "Tesla",
     description: "",
     highlights: [
@@ -18,7 +21,7 @@ const experiences: Experience[] = [
     location: "San Francisco Bay Area",
     period: { from: new Date(2026, 8, 1), to: new Date(2026, 11, 1) },
     skills: getSkills("evals", "agent-harness", "microvms", "rust", "golang"),
-    name: "Software Engineering Intern",
+    name: "Software Engineering Intern, Applied AI",
     color: "red",
     links: [],
     logo: Assets.Unknown,
@@ -27,10 +30,13 @@ const experiences: Experience[] = [
   },
   {
     slug: "shopify",
+    headline:
+      "Coding agent in Slack, and Apple/Google Pay for subscription checkout",
+    mark: "/logos/mono/shopify.png",
     company: "Shopify",
     description: "Monetization Team",
     highlights: [
-      "Built agentic harness from scratch used by 75 engineers, PMs, and data scientists for coding, data analytics, QA, and on-call.",
+      "Contributed to a coding agent used in Slack by engineers, PMs, and data scientists for coding, data analytics, QA, and on-call.",
       "Shipped Apple/Google Pay for merchant subscription checkout.",
       "Identified, root-caused, and removed 6 year old security vulnerability in payments infrastructure.",
     ],
@@ -50,10 +56,13 @@ const experiences: Experience[] = [
     links: [],
     logo: Assets.Shopify,
     shortDescription:
-      "Monetization Team — Built custom agentic harness used by 75 engineers daily.",
+      "Monetization Team — Built custom agentic harness used by engineers daily.",
   },
   {
     slug: "hamming",
+    headline:
+      "Voice agent eval and monitoring platform, improving turn detection",
+    mark: "/logos/mono/hamming.png",
     company: "Hamming AI (YC S24)",
     description: "YC S24 — Infra, Product, DevEx.",
     highlights: [
@@ -75,9 +84,14 @@ const experiences: Experience[] = [
   },
   {
     slug: "research",
+    headline:
+      "Static analysis tool that maps codebases as graphs to improve retrieval time and token efficiency for coding agents",
+    mark: "/logos/mono/waterloo.png",
     company: "University of Waterloo",
-    description:
+    description: "",
+    highlights: [
       "Prototyped CLI tool that creates graph representations of codebases through static analysis to improve LLM context gathering and understanding (supervised by Dr. Jian Zhao).",
+    ],
     contract: "Part-time",
     type: "Software Development",
     location: "Waterloo, ON",
@@ -92,10 +106,13 @@ const experiences: Experience[] = [
   },
   {
     slug: "aceteam",
+    headline:
+      "ReAct agents for legal and healthcare document processing, and RAG with knowledge graphs",
+    mark: "/logos/mono/aceteam.png",
     company: "AceTeam AI",
-    description:
-      "Built ReAct agents and document processing workflows for legal, healthcare, and other domains.",
+    description: "",
     highlights: [
+      "Built ReAct agents and document processing workflows for legal, healthcare, and other domains.",
       "Boosted RAG search accuracy ~45% with a hybrid pipeline combining knowledge graphs and embeddings.",
     ],
     contract: "Internship",

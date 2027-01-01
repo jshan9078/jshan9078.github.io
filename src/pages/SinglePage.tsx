@@ -2,8 +2,7 @@ import { Link } from "react-router-dom";
 import { useEffect } from "react";
 import BaseData from "@/data/base";
 import Assets from "@/data/assets";
-import ExperienceData from "@/data/experience";
-import Emphasis from "@/components/Emphasis";
+import ExperienceSection from "@/components/ExperienceSection";
 import ProjectsData from "@/data/projects";
 import { getDownloads } from "@/data/downloads";
 import { blogs } from "@/data/blogs";
@@ -130,14 +129,6 @@ const EmailIcon = () => (
   </svg>
 );
 
-function formatPeriod(from: Date, to?: Date): string {
-  const fmt = (d: Date) =>
-    d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
-  const fromStr = fmt(from);
-  const toStr = to ? fmt(to) : "Present";
-  return `${fromStr} — ${toStr}`;
-}
-
 export default function SinglePage() {
   useEffect(() => {
     const hash = window.location.hash;
@@ -221,62 +212,7 @@ export default function SinglePage() {
         </div>
       </section>
 
-      <section id="experience" className="experience-page tex2jax_ignore">
-        <div className="experience-page__header">
-          <h1 className="section-title">Experience</h1>
-        </div>
-
-        <div className="experience-timeline">
-          {ExperienceData.items.map((exp) => (
-            <div key={exp.slug} className="experience-item">
-              <div className="experience-item__period">
-                {formatPeriod(exp.period.from, exp.period.to)}
-              </div>
-              <h2 className="experience-item__company">
-                {exp.links[0] ? (
-                  <a
-                    href={exp.links[0].to}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="experience-item__company-link"
-                  >
-                    {exp.company}
-                  </a>
-                ) : (
-                  exp.company
-                )}
-              </h2>
-              <div className="experience-item__role">{exp.name}</div>
-              {exp.location && (
-                <div className="experience-item__location">{exp.location}</div>
-              )}
-              {exp.description && (
-                <p className="experience-item__description">
-                  {exp.description}
-                </p>
-              )}
-              {exp.highlights && exp.highlights.length > 0 && (
-                <ul className="experience-item__highlights">
-                  {exp.highlights.map((h, i) => (
-                    <li key={i}>
-                      <Emphasis text={h} />
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {exp.skills.length > 0 && (
-                <div className="experience-item__skills">
-                  {exp.skills.map((skill) => (
-                    <span key={skill.slug} className="experience-item__skill">
-                      {skill.name}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
+      <ExperienceSection />
 
       <section id="projects" className="projects-page">
         <h1 className="section-title">Projects</h1>

@@ -101,5 +101,10 @@ export interface Experience extends Project {
   company: string;
   location?: string;
   contract: string;
-  highlights?: string[];
+  // Always visible: one short phrase, two lines at most.
+  headline: string;
+  // White-on-transparent logo.
+  mark: string;
+  // The full points, shown when the row is clicked; also in /llms.txt.
+  highlights: string[];
 }

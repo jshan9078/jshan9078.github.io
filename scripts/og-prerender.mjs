@@ -13,6 +13,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pages as curatedPages } from "./og-pages.mjs";
 import { renderProjectCard } from "./og-image.mjs";
+import { toMarkdown, toNoscript } from "./agent-text.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -24,7 +25,7 @@ const SITE = "https://jshan9078.github.io";
 // ones added in the future — gets a card with no manual step. A failure here is
 // fatal: we would rather fail the build than silently deploy projects with no
 // social cards, which is exactly the regression this guards against.
-async function autoProjectPages() {
+async function loadSite() {
   let vite;
   try {
     const { createServer } = await import("vite");
@@ -38,7 +39,14 @@ async function autoProjectPages() {
     if (!Array.isArray(projects) || projects.length === 0) {
       throw new Error("no projects found in src/data/projects.ts");
     }
-    return projects.map((p) => {
+    const load = (name) => vite.ssrLoadModule(`/src/data/${name}.ts`);
+    const site = {
+      base: (await load("base")).default,
+      experience: (await load("experience")).default.items,
+      blogs: (await load("blogs")).blogs,
+      projects,
+    };
+    const projectPages = projects.map((p) => {
       if (!p.slug || !p.name) {
         throw new Error(
           `project missing slug/name: ${JSON.stringify(p.slug ?? p.name ?? p)}`,
@@ -64,15 +72,16 @@ async function autoProjectPages() {
         return { ...base, image: "/og/default.png" };
       }
     });
+    return { site, projectPages };
   } finally {
     await vite?.close();
   }
 }
 
 // Curated entries win over auto-generated ones for the same route.
-const auto = await autoProjectPages();
+const { site, projectPages } = await loadSite();
 const byRoute = new Map();
-for (const p of auto) byRoute.set(p.route, p);
+for (const p of projectPages) byRoute.set(p.route, p);
 for (const p of curatedPages) byRoute.set(p.route, p);
 const pages = [...byRoute.values()];
 const START = "<!-- og:start -->";
@@ -126,3 +135,17 @@ for (const p of pages) {
   console.log("[og-prerender]", p.route);
 }
 console.log(`[og-prerender] wrote ${pages.length} page(s)`);
+
+// Full text for crawlers and AI agents: /llms.txt, plus a no-JavaScript copy in
+// the home page (written last, so the per-page shells above don't carry it).
+const ROOT_DIV = '<div id="root"></div>';
+if (!shell.includes(ROOT_DIV)) {
+  console.error("[og-prerender] root element not found in dist/index.html");
+  process.exit(1);
+}
+writeFileSync(join(DIST, "llms.txt"), toMarkdown(site));
+writeFileSync(
+  join(DIST, "index.html"),
+  shell.replace(ROOT_DIV, () => `${ROOT_DIV}\n    ${toNoscript(site, esc)}`),
+);
+console.log("[og-prerender] wrote llms.txt and the no-JavaScript home page");

@@ -667,6 +667,170 @@ img {
   color: var(--ink-tertiary);
 }
 
+.experience-page .section-title {
+  margin-bottom: var(--space-xl);
+}
+
+/* Same edges, first column and top offset as .projects-list and its cards, so the two
+   sections line up. */
+.xp-list {
+  padding: calc(var(--space-lg) - 1.125rem) 0;
+}
+
+/* Padding, not gap, so the hover never drops out between rows. */
+.xp-item {
+  padding: 1.125rem 0;
+  transition: opacity var(--transition-base);
+}
+
+/* Hovering a job quiets the others. */
+@media (hover: hover) {
+  .xp-list:has(.xp-item:hover) .xp-item:not(:hover) {
+    opacity: 0.35;
+  }
+}
+
+.xp-row {
+  width: 100%;
+  text-align: left;
+  font-weight: 400;
+  display: grid;
+  /* First column matches a project card; the dates end at the last card's edge. */
+  grid-template-columns: calc((100% - 2 * var(--space-lg)) / 3) minmax(0, 1fr) auto;
+  column-gap: var(--space-lg);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.xp-company {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.25rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.xp-row:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 8px;
+}
+
+.xp-role {
+  display: block;
+}
+
+.xp-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--transition-base),
+    opacity var(--transition-base),
+    visibility var(--transition-base);
+}
+
+.xp-fold.open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+
+.xp-fold__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Lines up under the description column. */
+.xp-details {
+  max-width: 30rem;
+  margin-left: calc((100% - 2 * var(--space-lg)) / 3 + var(--space-lg));
+  padding: 1.25rem 0 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.xp-details ul {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.xp-details strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.xp-details a {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--ink);
+  transition: opacity var(--transition-fast);
+}
+
+.xp-details a:hover {
+  opacity: 0.6;
+}
+
+/* Fade only, no sliding. */
+@media (prefers-reduced-motion: reduce) {
+  .xp-fold {
+    transition: opacity var(--transition-base);
+  }
+}
+
+.xp-mark {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.xp-headline {
+  max-width: 30rem;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.xp-headline,
+.xp-period {
+  padding-top: 0.1rem;
+}
+
+/* Where the project cards drop to two columns. */
+@media (max-width: 1160px) {
+  .xp-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .xp-row > :first-child {
+    grid-row: span 2;
+  }
+
+  .xp-details {
+    margin-left: calc(50% + var(--space-lg) / 2);
+  }
+}
+
+@media (max-width: 768px) {
+  .xp-row {
+    grid-template-columns: 1fr;
+  }
+
+  .xp-row > :first-child {
+    grid-row: auto;
+  }
+
+  .xp-details {
+    margin-left: 0;
+  }
+}
+
 .projects-page {
   padding: var(--space-2xl) var(--space-2xl);
   max-width: 1200px;
@@ -1222,6 +1386,11 @@ img {
     padding: var(--space-xl) var(--space-lg);
     min-height: calc(100vh - var(--nav-height));
     align-content: center;
+  }
+
+  /* The surname is one long word; shrink it to fit inside the page margins. */
+  .hero__name {
+    font-size: min(2.5rem, calc((100vw - 2 * var(--space-lg)) / 9.2));
   }
 
   .hero__cta {

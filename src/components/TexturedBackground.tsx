@@ -92,6 +92,13 @@ float bayer2(vec2 a) { a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75)))
 float bayer4(vec2 a) { return bayer2(0.5 * a) * 0.25 + bayer2(a); }
 float bayer8(vec2 a) { return bayer4(0.5 * a) * 0.25 + bayer2(a); }
 
+// Only the two broadest layers of fbm, scaled to the same average. Used to bend
+// space: with no fine detail in the bend, the clouds flow instead of boiling.
+float broad(vec2 p) {
+  vec2 p2 = mat2(0.8, 0.6, -0.6, 0.8) * p * 2.03 + vec2(17.3, 9.1);
+  return 0.6 * vnoise(p) + 0.27 * vnoise(p2);
+}
+
 // Ribbon centre line: one big wave plus one smaller, faster wave.
 // One big wave passes in ~16s.
 float centre(float x, float t) {
@@ -114,17 +121,25 @@ float shapePos(vec2 p, float t, float yOffset) {
 // of each lump (light from above), so it never reads as a grey haze.
 // jitter shifts the cloud density per pixel (used by the grain surface).
 float smokeGrey(vec2 p, float t, float jitter) {
-  float lump = fbm(vec2(p.x * 2.0, t * 0.04));
-  vec2 q = p * 2.2 + vec2(t * 0.025, 0.0);
-  vec2 w = vec2(fbm(q + vec2(0.0, t * 0.01)), fbm(q + vec2(5.2, 1.3)));
-  vec2 qw = q + 1.6 * w;
+  float lump = broad(vec2(p.x * 2.0, t * 0.04));
+  // A current that curls as it drifts, so paths bend rather than slide straight.
+  vec2 q = p * 2.2 + vec2(t * 0.13, 0.0);
+  q += 0.32 * vec2(sin(p.y * 2.1 + t * 0.31), cos(p.x * 1.8 - t * 0.26));
+  vec2 w = vec2(
+    broad(q * 0.9 + vec2(0.0, t * 0.16)),
+    broad(q * 0.9 + vec2(5.2 - t * 0.13, 1.3))
+  );
+  vec2 qw = q + 1.9 * w;
   float dens = fbm(qw) + jitter;
-  float band = 1.0 - abs(p.y - centre(p.x, t) * 0.6 - (lump - 0.5) * 0.3) / 0.6;
+  // The page scrolls through the field, so repeat the ribbon every two
+  // viewport heights (the wrap falls where the band is already zero).
+  float py = mod(p.y + 1.0, 2.0) - 1.0;
+  float band = 1.0 - abs(py - centre(p.x, t) * 0.6 - (lump - 0.5) * 0.3) / 0.6;
   band = clamp(band, 0.0, 1.0);
   float cloud = smoothstep(0.34, 0.62, dens) * (0.5 + 0.5 * band);
   float dUp = fbm(qw + vec2(0.0, 0.05)) + jitter;
   float lit = clamp((dens - dUp) * 7.0 + 0.45, 0.0, 1.0);
-  float wisp = (fbm(p * 16.0 + 7.0) - 0.5) * 9.0 * cloud;
+  float wisp = (broad(qw * 7.0 + 7.0) - 0.5) * 9.0 * cloud;
   return mix(3.0, 24.0, cloud) + cloud * lit * lit * 40.0 + wisp;
 }
 
@@ -270,11 +285,20 @@ export default function TexturedBackground({
     const uSurface = gl.getUniformLocation(program, "uSurface");
     gl.uniform1f(uSurface, surfaceIndex);
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    // Reduced motion gets the same drift, slowed down, not a still frame.
+    const speed = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? 0.75
+      : 1;
 
     let dpr = 1;
+    let baseX = 0;
+    let baseY = 0;
+    // The field is pinned to the document, not the viewport: scrolling moves
+    // it with the content. Every canvas reads the same scrollY, so the nav and
+    // menu canvases still match the page canvas pixel for pixel.
+    const setOffset = () => {
+      gl.uniform2f(uOffset, baseX, baseY - Math.round(window.scrollY * dpr));
+    };
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2) * renderScale;
       const vw = Math.round(window.innerWidth * dpr);
@@ -289,19 +313,17 @@ export default function TexturedBackground({
       gl.viewport(0, 0, w, h);
       gl.uniform2f(uRes, vw, vh);
       // WebGL's origin is bottom-left; round so grain cells line up exactly.
-      gl.uniform2f(
-        uOffset,
-        Math.round(r.left * dpr),
-        vh - Math.round(r.bottom * dpr),
-      );
+      baseX = Math.round(r.left * dpr);
+      baseY = vh - Math.round(r.bottom * dpr);
+      setOffset();
       gl.uniform1f(uDpr, dpr);
     };
 
     const draw = (now: number) => {
-      // Absolute clock (not time since mount), snapped to 30fps frames, so the
-      // page and nav canvases always render the same instant.
-      const frame = Math.floor(now / (1000 / 30)) * (1000 / 30);
-      gl.uniform1f(uTime, reduceMotion ? 4 : frame / 1000);
+      // Absolute clock, not time since mount. Every canvas gets the same
+      // timestamp within a frame, so page and nav always show the same instant.
+      gl.uniform1f(uTime, (now / 1000) * speed);
+      setOffset();
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
@@ -310,7 +332,6 @@ export default function TexturedBackground({
     canvas.style.opacity = "1";
 
     let raf = 0;
-    let last = 0;
     // If the GPU drops the context, hide the canvas so the plain CSS black
     // shows instead of a blank (white) surface.
     const onLost = (e: Event) => {
@@ -321,11 +342,9 @@ export default function TexturedBackground({
     canvas.addEventListener("webglcontextlost", onLost);
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      if (now - last < 1000 / 30) return; // the shape moves slowly; 30fps is plenty
-      last = now;
       draw(now);
     };
-    if (!reduceMotion) raf = requestAnimationFrame(loop);
+    raf = requestAnimationFrame(loop);
 
     const onResize = () => {
       resize();

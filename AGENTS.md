@@ -104,12 +104,17 @@ Edit `src/data/experience.ts`:
 {
   slug: 'unique-slug',
   company: 'Company Name',
-  description: 'What you did.',
+  name: 'Your Role',
+  headline: 'One short phrase on the work', // always visible on the page
+  mark: '/logos/mono/company.png',     // white on transparent, square
+  highlights: ['Full point.'],         // shown when the row is clicked; also in /llms.txt
   period: { from: new Date(2024, 0, 1), to: new Date(2024, 3, 1) },
   skills: getSkills('ts', 'reactjs'),
   ...
 }
 ```
+
+The build (`scripts/agent-text.mjs`) writes the full highlights to `/llms.txt` and to a `<noscript>` copy in the home page, so crawlers and AI agents can read them.
 
 ### New Project
 Edit `src/data/projects.ts`:
