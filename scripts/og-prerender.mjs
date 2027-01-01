@@ -13,7 +13,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pages as curatedPages } from "./og-pages.mjs";
 import { renderProjectCard } from "./og-image.mjs";
-import { toMarkdown, toNoscript } from "./agent-text.mjs";
+import { LINKS, bio, pageNoscript, toMarkdown, toNoscript } from "./agent-text.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -82,7 +82,7 @@ async function loadSite() {
 const { site, projectPages } = await loadSite();
 const byRoute = new Map();
 for (const p of projectPages) byRoute.set(p.route, p);
-for (const p of curatedPages) byRoute.set(p.route, p);
+for (const p of curatedPages) byRoute.set(p.route, { ...byRoute.get(p.route), ...p });
 const pages = [...byRoute.values()];
 const START = "<!-- og:start -->";
 const END = "<!-- og:end -->";
@@ -104,8 +104,35 @@ const esc = (t) =>
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 
+// GitHub Pages redirects /route to /route/, so the slash form is the real address.
+const pageUrl = (p) => `${SITE}/${p.route}/`;
+const NAME = `${site.base.firstName} ${site.base.lastName}`;
+
+// Search engine tags: description, the one true address, and structured data
+// that ties every page to the same person.
+const person = {
+  "@type": "Person",
+  "@id": `${SITE}/#person`,
+  name: NAME,
+  url: `${SITE}/`,
+  sameAs: LINKS.map(([, to]) => to),
+};
+const seoBlock = ({ description, url, data }) => `
+    <meta name="description" content="${esc(description)}" />
+    <meta name="author" content="${esc(NAME)}" />
+    <link rel="canonical" href="${url}" />
+    <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c")}</script>`;
+
+const ROOT_DIV = '<div id="root"></div>';
+if (!shell.includes(ROOT_DIV)) {
+  console.error("[og-prerender] root element not found in dist/index.html");
+  process.exit(1);
+}
+const withText = (html, noscript) =>
+  html.replace(ROOT_DIV, () => `${ROOT_DIV}\n    ${noscript}`);
+
 const metaBlock = (p) => {
-  const url = `${SITE}/${p.route}`;
+  const url = pageUrl(p);
   const img = `${SITE}${p.image}`;
   const type = p.route.startsWith("blog/") ? "article" : "website";
   return `${START}
@@ -125,27 +152,61 @@ const metaBlock = (p) => {
 };
 
 for (const p of pages) {
-  const html = (before + metaBlock(p) + after).replace(
+  const [kind, slug] = p.route.split("/");
+  const project = kind === "projects" && site.projects.find((x) => x.slug === slug);
+  const post = kind === "blog" && site.blogs.find((x) => x.slug === slug);
+  if (!project && !post) throw new Error(`no content found for ${p.route}`);
+  const data = {
+    "@type": post ? "BlogPosting" : "CreativeWork",
+    [post ? "headline" : "name"]: p.title,
+    description: p.description,
+    url: pageUrl(p),
+    image: `${SITE}${p.image}`,
+    ...(post && { datePublished: post.date }),
+    author: person,
+  };
+  const text = post
+    ? { markdown: post.content }
+    : { title: project.name, markdown: project.description, links: project.links };
+  const html = (before + metaBlock(p) + seoBlock({ ...p, url: pageUrl(p), data }) + after).replace(
     /<title>[^<]*<\/title>/,
-    `<title>${esc(p.title)}</title>`,
+    () => `<title>${esc(`${p.title} | ${NAME}`)}</title>`,
   );
   const file = join(DIST, p.route, "index.html");
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, html);
+  writeFileSync(file, withText(html, pageNoscript({ base: site.base, ...text }, esc)));
   console.log("[og-prerender]", p.route);
 }
 console.log(`[og-prerender] wrote ${pages.length} page(s)`);
 
-// Full text for crawlers and AI agents: /llms.txt, plus a no-JavaScript copy in
-// the home page (written last, so the per-page shells above don't carry it).
-const ROOT_DIV = '<div id="root"></div>';
-if (!shell.includes(ROOT_DIV)) {
-  console.error("[og-prerender] root element not found in dist/index.html");
-  process.exit(1);
-}
+// The home page, plus /llms.txt (the full text for AI agents), /sitemap.xml and
+// /robots.txt.
+const homeSeo = seoBlock({
+  description: bio(site),
+  url: `${SITE}/`,
+  data: {
+    "@type": "ProfilePage",
+    url: `${SITE}/`,
+    mainEntity: {
+      ...person,
+      description: bio(site),
+      affiliation: { "@type": "CollegeOrUniversity", name: "University of Waterloo" },
+    },
+  },
+});
+const home = shell.replace(END, () => END + homeSeo);
+writeFileSync(join(DIST, "index.html"), withText(home, toNoscript(site, esc)));
 writeFileSync(join(DIST, "llms.txt"), toMarkdown(site));
 writeFileSync(
-  join(DIST, "index.html"),
-  shell.replace(ROOT_DIV, () => `${ROOT_DIV}\n    ${toNoscript(site, esc)}`),
+  join(DIST, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[`${SITE}/`, ...pages.map(pageUrl)].map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}
+</urlset>
+`,
 );
-console.log("[og-prerender] wrote llms.txt and the no-JavaScript home page");
+writeFileSync(
+  join(DIST, "robots.txt"),
+  `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
+);
+console.log("[og-prerender] wrote the home page, llms.txt, sitemap.xml and robots.txt");

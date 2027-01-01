@@ -114,7 +114,7 @@ Edit `src/data/experience.ts`:
 }
 ```
 
-The build (`scripts/agent-text.mjs`) writes the full highlights to `/llms.txt` and to a `<noscript>` copy in the home page, so crawlers and AI agents can read them.
+The build (`scripts/agent-text.mjs`) writes the full highlights to `/llms.txt` and to a `<noscript>` copy in the home page, so crawlers and AI agents can read them. Project and blog pages get the same `<noscript>` text, and `scripts/og-prerender.mjs` also adds meta descriptions, canonical URLs, JSON-LD, `/sitemap.xml` and `/robots.txt`. `public/google*.html` is the Search Console verification file; keep it.
 
 ### New Project
 Edit `src/data/projects.ts`:

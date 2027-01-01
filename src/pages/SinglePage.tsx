@@ -165,7 +165,7 @@ export default function SinglePage() {
                 <strong>SWE @ Tesla</strong>
               </span>
             </span>
-            <span>Interested in evals, cloud coding agents, and post-training.</span>
+            <span>Interested in {BaseData.interests}.</span>
           </div>
 
           <div className="hero__social-links">
