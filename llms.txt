@@ -1,0 +1,79 @@
+# Jonathan Shanmuganantham
+
+> Plain text version of https://jshan9078.github.io.
+
+- [GitHub](https://github.com/jshan9078)
+- [LinkedIn](https://www.linkedin.com/in/jonathanshan1/)
+- [X](https://x.com/jshan9078)
+
+## Experience
+
+### Tesla: Software Engineering Intern, Applied AI
+
+Sep 2026 to Dec 2026. San Francisco Bay Area
+
+- Created an eval framework for long-horizon coding and knowledge work across models and harnesses.
+- Built a data flywheel turning prod traces into evals and memory.
+- 1 of 4 devs on a multiplayer cloud coding agent platform with 3,000+ daily users. Notable contributions include browser/computer use, memory systems (both file system and embeddings), sandbox security proxy, and harness optimization.
+- 1 of 2 devs on the Tesla-wide PR reviewer, saving $10.5M–$14.5M/yr and increasing recall by 18%. Notable contributions include code review evals, swarming over the AST call graph for large PRs, and memory that learns from past bug fixes and declined comments.
+- Skills: Evals, Agent Harnesses, Go, Rust, MicroVMs
+
+### Shopify: Software Engineering Intern
+
+Jan 2026 to Apr 2026. Toronto, ON. Monetization Team
+
+- Contributed to a coding agent used in Slack by engineers, PMs, and data scientists for coding, data analytics, QA, and on-call.
+- Shipped Apple/Google Pay for merchant subscription checkout.
+- Identified, root-caused, and removed 6 year old security vulnerability in payments infrastructure.
+- Skills: Agent Harnesses, React, Ruby on Rails, GraphQL, Apache Kafka
+
+### Hamming AI (YC S24): Software Engineering Intern
+
+May 2025 to Aug 2025. Austin, TX. YC S24 — Infra, Product, DevEx.
+
+- Worked on at-scale automated testing and production monitoring for voice agents.
+- Reduced heap and overall memory usage in the Temporal-based LLM execution engine.
+- Designed automated security auditor that identifies and squashes CVEs in Docker containers enabling SOC2 compliance.
+- Skills: Evals, Voice Agents, Python, AWS, Temporal
+
+### University of Waterloo: Undergraduate Researcher
+
+Jan 2025 to Apr 2025. Waterloo, ON
+
+- Prototyped CLI tool that creates graph representations of codebases through static analysis to improve LLM context gathering and understanding (supervised by Dr. Jian Zhao).
+- Skills: Static Analysis, Python, Compilers
+
+### AceTeam AI: Software Engineering Intern
+
+May 2024 to Aug 2024. Toronto, ON
+
+- Built ReAct agents and document processing workflows for legal, healthcare, and other domains.
+- Boosted RAG search accuracy ~45% with a hybrid pipeline combining knowledge graphs and embeddings.
+- Skills: RAG, Knowledge Graphs, TypeScript, PostgreSQL, Langchain
+
+## Projects
+
+- [Browser Automation CLI](https://jshan9078.github.io/projects/browser-cli): A Rust browser automation daemon and CLI providing persistent, authenticated web sessions and token-efficient page snapshots for coding agents.
+- [WebBench](https://jshan9078.github.io/projects/web-bench): A benchmark measuring how efficiently different LLMs drive a browser on real websites with respect to completion time, tokens used, and cost.
+- [On-Device SLMs for Vulnerability Detection](https://jshan9078.github.io/projects/slm-vulnerability-detection): Post-training on-device SLMs (rationale SFT + DPO) for C/C++ CWE vulnerability detection, benchmarked against a frontier model on synthetic and real-world code.
+- [ZeraBench](https://jshan9078.github.io/projects/zera-bench): A live nightly contest forecasting Pokemon TCG prices 7, 30 and 90 days out, pitting LightGBM against fine-tuned TimesFM and Chronos-2 foundation models.
+- [OpenCord](https://jshan9078.github.io/projects/opencord): A serverless Discord-to-AI bridge that runs persistent AI coding agent sessions and real-time SSE relays straight in chat threads.
+- [ROSS](https://jshan9078.github.io/projects/ross): ROSS makes visual art accessible to those with visual impairments by bridging visual ideas with touch, temperature and sound. Winner at Hack the North 2025.
+- [MicrogradCPP](https://jshan9078.github.io/projects/microgradcpp): A modular, high-performance C++ autograd engine and neural network library featuring dynamic backpropagation and normalized MSE training.
+- [PSA Grade Estimator](https://jshan9078.github.io/projects/psa-grade-predictor): A PyTorch deep learning model for automated PSA card grading using an asymmetric dual-branch CNN and ordinal regression.
+- [SoundTrack](https://jshan9078.github.io/projects/soundtrack): Backend and infra for smart glasses that choose music based on your mood (EEG data) and surroundings (via camera) powered by multimodal LLMs.
+- [PowerMap](https://jshan9078.github.io/projects/PowerMap): Tool for collecting vehicle data and using it to determine the best locations in a city to place EV chargers.
+- [Rex, the Dog](https://jshan9078.github.io/projects/rex-autonomous-robot): Rex is an autonomous pathfinding robot that helps those with blindness navigate. It has a built-in conversational agent to allow for communication with the user.
+- [Distributed Scraper](https://jshan9078.github.io/projects/distributed-scraper): Multi-purpose distributed web scraping framework on Google Kubernetes Engine with PostgreSQL work queue coordination; deployed via Terraform.
+- [Omniverse](https://jshan9078.github.io/projects/Omniverse): Omniverse is your live personal assistant 24/7. A user can create a variety of tutors targeted towards any topic they want.
+- [Ambience](https://jshan9078.github.io/projects/ambience): Web app that allows users to find the perfect background music to accompany their books/manga.
+- [InterView](https://jshan9078.github.io/projects/InterView): Web app that helps HR train recruiters to conduct more equitable and effective interviews.
+- [Telekinesis](https://jshan9078.github.io/projects/Telekinesis): A recreation of Pac-Man and Flappy Bird without the use of a keyboard and solely hand gestures.
+- [Serenity](https://jshan9078.github.io/projects/Serenity): Chrome extension for teachers to control speech speed during lessons. Students can also use Serenity as a practice tool.
+- [friended.](https://jshan9078.github.io/projects/friended): Web app that is a vector-based search engine to find teammates at hackathons similar to you.
+- [Grocery Run](https://jshan9078.github.io/projects/grocery): A website for users to find discounts at their local grocery stores and to determine their most cost-effective and time-efficient shopping trip.
+
+## Blog
+
+- [Can Small Language Models Deliver Frontier-Level Vulnerability Detection?](https://jshan9078.github.io/blog/slm-vulnerability-detection): I fine-tune five on-device SLMs for C/C++ CWE detection and benchmark them against a frontier model on synthetic and real-world code, finding where small models reach parity, where they beat the frontier, and where everything hits a wall.
+- [SLMs and the Future](https://jshan9078.github.io/blog/slms-and-the-future): An analysis of Small Language Models (SLMs), their optimization techniques, advantages, and why specialized models represent the future of sustainable AI.
