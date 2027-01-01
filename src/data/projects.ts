@@ -155,7 +155,7 @@ const projects: Project[] = [
     color: "#a78bfa",
     description: `WebBench is a benchmark for how efficiently an LLM drives a browser. Every configuration is given the same browser tool ([browser-automation-cli](https://github.com/jshan9078/browser-automation-cli)) and the same tasks, then measured on accuracy, completion time, total tokens, tool calls used, and cost per task. V2 was created as newer models saturated V1.`,
     shortDescription:
-      "A benchmark measuring how efficiently different LLMs drive a browser on real websites with respect to completion time, tokens used, and cost.",
+      "A benchmark measuring how efficiently different LLMs drive a browser on websites with respect to completion time, accuracy, and cost.",
     links: [
       {
         to: "https://github.com/jshan9078/web-bench",
@@ -176,7 +176,7 @@ const projects: Project[] = [
     color: "#5e95e3",
     description: `On-device Small Language Models (1B to 12B) fine-tuned for C/C++ CWE vulnerability detection, benchmarked against a frozen frontier model (gpt-5.6-luna) on both raw source and compiler-derived LLVM IR. The goal is a security reviewer cheap and fast enough to run on every pull request without a cloud API.\n\n### Key Findings\n\n**Synthetic parity**: with rationale SFT, a 9B model matches the frontier on a clean synthetic benchmark (0.626 vs 0.629 balanced accuracy) at a third of the false-positive rate.\n\n**The discrimination wall**: on real-world CVE code every on-device model sits at chance balanced accuracy (0.50 to 0.51), and even the frontier only reaches 0.545. An isolated function often isn't decidable without the macros, types, and callers around it.\n\n**Small models still win where it counts**: on minimal-diff CVE pairs the on-device models lead the frontier on pair-consistency (0.226 vs 0.156) and family-level CWE naming (0.442 vs 0.362), and a 2.6B model names real weaknesses about as accurately as the frontier.\n\n**DPO shifts caution, not skill**: preference optimization slid the operating point along the ROC diagonal, making the model quieter without making it better at telling vulnerable from safe.\n\n### Technical Details\n\n**Benchmarks**: a synthetic benchmark from a custom generator where every insecure sample is proven insecure by a dynamic oracle that crashes the binary with a real payload, plus a real-world benchmark built from PrimeVul, BigVul, and Juliet.\n\n**Training**: rationale SFT, which is LoRA fine-tuning on written rationales from a Claude Opus teacher that are kept only when their verdict matches the verified label (deliberately not called distillation, since a hosted API exposes no output probabilities to distill from), across five architectures (Liquid AI LFM2.5, Qwen-3.5-9B, Qwen2.5-Coder-7B, Gemma-4-12B), a LoRA rank sweep on both source and LLVM IR, and a Direct Preference Optimization stage on top.\n\n**Infrastructure**: all training and evaluation ran on AWS with a single NVIDIA L40S (48 GB) per job, at a total compute cost of $404.\n\n**Deployment**: a detect-then-name cascade with a reviewer in the loop, where a generalist screens the diff and a 2.6B real-code specialist names the CWE on whatever gets flagged.`,
     shortDescription:
-      "Post-training on-device SLMs (rationale SFT + DPO) for C/C++ CWE vulnerability detection, benchmarked against a frontier model on synthetic and real-world code.",
+      "Post-training (SFT + DPO) LFM2.5-2.6B and Qwen-3.5-9B for C/C++ vulnerability detection, reaching parity with GPT-5.6 Luna at 1/3 the false positive rate.",
     links: [
       {
         to: "https://github.com/jshan9078/cwe-model-training",
@@ -197,7 +197,7 @@ const projects: Project[] = [
     color: "#5e95e3",
     description: `ZeraBench is a live forecasting contest on [Zera](https://zera.cards), a Pokemon TCG market tracker. Every night five methods predict the price of every card and sealed product worth $10 or more (about 15,000 products) 7, 30 and 90 days ahead. Each forecast is a range (10th, 50th and 90th percentile), and when the date arrives it is scored against the real price. The leaderboard is public and updates every night.\n\n![Mew ex 053: its price (white), each model's forecasts made one month earlier (dashed), and today's forecasts with their ranges](/logos/zerabench_mew-ex-2026-10-18.webp)\n\n### Models Evaluated\n\n**No change**: the price stays where it is, with a range from how far prices moved over the past year. Every other method is measured against it.\n\n**LightGBM**: gradient-boosted trees on 49 inputs (recent returns, volatility, mean reversion, set-level and market-level movement), retrained from scratch every night. 9 models: 3 horizons x 3 percentiles.\n\n**TimesFM 2.5, fine-tuned**: Google's 200M-parameter time-series foundation model with a LoRA adapter trained weekly on Zera prices.\n\n**TimesFM 2.5, as published**: the same model with no adapter, the control that shows what fine-tuning adds.\n\n**Chronos-2, fine-tuned**: Amazon's 120M-parameter model, fully fine-tuned weekly. It is the only method that reads several series at once: each product together with its set index and the market index.\n\n### Key Findings\n\n**Trees win**: over 101 weeks and every product, LightGBM beats "no change" by 11%, 13% and 15% pinball loss at 7, 30 and 90 days. Chronos-2 is second at 1 month (6% better than "no change"), just ahead of fine-tuned TimesFM (3%).\n\n![Each model's 30-day pinball loss improvement over \"no change\", per weekly origin](/logos/zerabench_over-time-2026-10-18.webp)\n\n**Fine-tuning is what makes foundation models usable**: TimesFM as published is 10% to 31% worse than "no change". Fine-tuned, it beats "no change" at 1 week and 1 month.\n\n**Training horizon matters more than expected**: training both foundation models on a 30-day loss (instead of 14 or 90 days) gave the best results at every horizon, including 90 days. A short loss teaches them to forecast flat, and a 30-day loss teaches the drift and the widening range.\n\n### Technical Details\n\n**Evaluation**: pinball loss and range coverage per horizon. Before live scores arrive, the leaderboard uses a rebuilt history: at each of 101 weekly dates, every trained model was trained again on the prices up to that date, then forecast every product, so no model forecasts with a staler model than the others. Model choices were made on development periods and checked once on held-out periods, with seed noise measured by repeating each run three times.\n\n**Experiments**: an overnight hill-climb over LightGBM inputs, XGBoost, CatBoost, statistical baselines, TimesFM history lengths and Chronos-2 covariates and loss horizons, run on AWS GPU and 64-core CPU machines.\n\n**Infrastructure**: the nightly job runs on an Oracle Cloud VM (about 2 hours on two CPU cores at the lowest priority, next to the live API). A weekly AWS g5 job retrains both foundation models from prices the VM uploads to S3, then shuts itself down. Forecasts and scores live in PostgreSQL on AWS RDS and are served by a Hono API to a Vue front end on Cloudflare Pages.`,
     shortDescription:
-      "A live nightly contest forecasting Pokemon TCG prices 7, 30 and 90 days out, pitting LightGBM against fine-tuned TimesFM and Chronos-2 foundation models.",
+      "A live price forecasting benchmark for Pokemon cards, comparing time-series models (LoRA and full fine-tuning) with gradient-boosted decision trees.",
     links: [
       { to: "https://zera.cards/forecast", label: "Live Leaderboard" },
     ],
@@ -209,20 +209,21 @@ const projects: Project[] = [
     screenshots: [],
   },
   {
-    slug: "opencord",
+    slug: "psa-grade-predictor",
     color: "#5e95e3",
-    description: `A serverless Discord-to-AI bridge enabling developers to run persistent, stateful AI coding agent sessions directly inside Discord threads. Built using Vercel Sandboxes and the OpenCode SDK, OpenCord allows chat-based execution, debugging, and environment control.\n\n### Technical Details\n\n**Core Integration**: Built with Vercel Sandboxes and the OpenCode SDK to launch isolated Linux developer sandboxes straight from chat threads.\n\n**Real-Time SSE Relay**: Architected a custom TypeScript relay that streams AI reasoning steps, tool usage events, and text deltas from Server-Sent Events (SSE) directly into Discord message sinks.\n\n**Distributed State Management**: Orchestrated Vercel Blob to build a distributed persistence layer, securing multi-provider OAuth tokens, thread context, and workspace metadata inside a stateless, serverless architecture.`,
+    description: `This project uses computer vision to predict PSA (Professional Sports Authenticator) grades (1-10) for collectible cards by analyzing both front and back images. The model achieves a **0.84 Quadratic Weighted Kappa (QWK)** on validation data (0.90 QWK on training) using CORAL ordinal regression, delivering a 55% loss reduction and 86% less overfitting compared to standard classification baselines.\n\n### Technical Details\n\n**Asymmetric Architecture**: Dual-branch CNN layout optimizing capacity distribution: a ResNet-18 encoder (11M params) for front scans and a ResNet-34 encoder (21M params) for back scans, totaling 32M parameters. Input images are standardized at 384x384.\n\n**Ordinal Loss Formulation**: Consistent Rank Logits (CORAL) ordinal regression, augmented with custom auxiliary objectives: physical border edge damage detector loss and artwork centering alignment loss.\n\n**Optimized Preprocessing**: Converts raw scans to the LAB color space, applying Contrast Limited Adaptive Histogram Equalization (CLAHE), Sobel gradients, and Laplacian filters. Reimplemented in OpenCV for a 10-50x preprocessing speedup.\n\n**Training**:\n* **Hardware**: 1x NVIDIA Tesla T4 GPU (16 GB VRAM) on GCP Vertex AI n1-standard-8\n* **Optimization & Loss**: CORAL ordinal regression loss, AdamW optimizer, learning rate of 3e-4 (ReduceLROnPlateau), batch size of 16\n* **Regularization**: Dropout of 0.25 and weight decay of 2e-4\n* **Configuration**: 50 epochs, 384×384 image size`,
     shortDescription:
-      "A serverless Discord-to-AI bridge that runs persistent AI coding agent sessions and real-time SSE relays straight in chat threads.",
+      "A deep learning model for automated PSA card grading using an asymmetric dual-branch CNN and ordinal regression.",
     links: [
-      { to: "https://github.com/jshan9078/OpenCord", label: "GitHub" },
+      { to: "https://github.com/jshan9078/PSAGradePredictor", label: "GitHub" },
     ],
-    logo: Assets.TypeScript,
-    name: "OpenCord",
-    period: { from: new Date(2026, 4), to: new Date(2026, 4) },
-    skills: getSkills("ts", "llm"),
-    type: "Agent Harnesses & Developer Tools",
+    logo: Assets.PyTorch,
+    name: "PSA Grade Estimator",
+    period: { from: new Date(2025, 9), to: new Date(2025, 9) },
+    skills: getSkills("pytorch", "vertex", "python", "gcp", "opencv", "docker"),
+    type: "Deep Learning & Computer Vision",
     screenshots: [],
+    pdf: "/technical-paper.pdf",
   },
   {
     slug: "ross",
@@ -248,37 +249,20 @@ const projects: Project[] = [
     ],
   },
   {
-    slug: "microgradcpp",
+    slug: "opencord",
     color: "#5e95e3",
-    description: `A highly modular, performance-oriented C++ implementation of Andrej Karpathy's micrograd autograd engine and neural network. This project ports the scalar-based automatic differentiation system to C++, featuring custom operator overloading, dynamic backpropagation, and a complete Multi-Layer Perceptron (MLP) API.\n\n### Technical Details\n\n**Autograd Engine**: Leverages custom C++ pointer structures for dynamic computational graph tracking. Overloads math operators (\`+\`, \`-\`, \`*\`, \`/\`, \`pow\`) to construct automatic backpropagation DAGs natively.\n\n**Neural Network**: Implements a Multi-Layer Perceptron (MLP) library, supporting dynamic initialization of neurons, layers, and network architectures.\n\n**Model Training**: Standardizes model training on true normalized Mean Squared Error (MSE) loss.\n\n**Testing Suite**: Includes a dedicated unit testing suite validating mathematical derivatives and gradient outputs against reference evaluations.`,
+    description: `A serverless Discord-to-AI bridge enabling developers to run persistent, stateful AI coding agent sessions directly inside Discord threads. Built using Vercel Sandboxes and the OpenCode SDK, OpenCord allows chat-based execution, debugging, and environment control.\n\n### Technical Details\n\n**Core Integration**: Built with Vercel Sandboxes and the OpenCode SDK to launch isolated Linux developer sandboxes straight from chat threads.\n\n**Real-Time SSE Relay**: Architected a custom TypeScript relay that streams AI reasoning steps, tool usage events, and text deltas from Server-Sent Events (SSE) directly into Discord message sinks.\n\n**Distributed State Management**: Orchestrated Vercel Blob to build a distributed persistence layer, securing multi-provider OAuth tokens, thread context, and workspace metadata inside a stateless, serverless architecture.`,
     shortDescription:
-      "A modular, high-performance C++ autograd engine and neural network library featuring dynamic backpropagation and normalized MSE training.",
+      "A serverless Discord-to-AI bridge that runs persistent AI coding agent sessions and real-time SSE relays straight in chat threads.",
     links: [
-      { to: "https://github.com/jshan9078/microgradcpp", label: "GitHub" },
+      { to: "https://github.com/jshan9078/OpenCord", label: "GitHub" },
     ],
-    logo: Assets.Cpp,
-    name: "MicrogradCPP",
+    logo: Assets.TypeScript,
+    name: "OpenCord",
     period: { from: new Date(2026, 4), to: new Date(2026, 4) },
-    skills: getSkills("cpp"),
-    type: "C++ & Deep Learning",
+    skills: getSkills("ts", "llm"),
+    type: "Agent Harnesses & Developer Tools",
     screenshots: [],
-  },
-  {
-    slug: "psa-grade-predictor",
-    color: "#5e95e3",
-    description: `This project uses computer vision to predict PSA (Professional Sports Authenticator) grades (1-10) for collectible cards by analyzing both front and back images. The model achieves a **0.84 Quadratic Weighted Kappa (QWK)** on validation data (0.90 QWK on training) using CORAL ordinal regression, delivering a 55% loss reduction and 86% less overfitting compared to standard classification baselines.\n\n### Technical Details\n\n**Asymmetric Architecture**: Dual-branch CNN layout optimizing capacity distribution: a ResNet-18 encoder (11M params) for front scans and a ResNet-34 encoder (21M params) for back scans, totaling 32M parameters. Input images are standardized at 384x384.\n\n**Ordinal Loss Formulation**: Consistent Rank Logits (CORAL) ordinal regression, augmented with custom auxiliary objectives: physical border edge damage detector loss and artwork centering alignment loss.\n\n**Optimized Preprocessing**: Converts raw scans to the LAB color space, applying Contrast Limited Adaptive Histogram Equalization (CLAHE), Sobel gradients, and Laplacian filters. Reimplemented in OpenCV for a 10-50x preprocessing speedup.\n\n**Training**:\n* **Hardware**: 1x NVIDIA Tesla T4 GPU (16 GB VRAM) on GCP Vertex AI n1-standard-8\n* **Optimization & Loss**: CORAL ordinal regression loss, AdamW optimizer, learning rate of 3e-4 (ReduceLROnPlateau), batch size of 16\n* **Regularization**: Dropout of 0.25 and weight decay of 2e-4\n* **Configuration**: 50 epochs, 384×384 image size`,
-    shortDescription:
-      "A PyTorch deep learning model for automated PSA card grading using an asymmetric dual-branch CNN and ordinal regression.",
-    links: [
-      { to: "https://github.com/jshan9078/PSAGradePredictor", label: "GitHub" },
-    ],
-    logo: Assets.PyTorch,
-    name: "PSA Grade Estimator",
-    period: { from: new Date(2025, 9), to: new Date(2025, 9) },
-    skills: getSkills("pytorch", "vertex", "python", "gcp", "opencv", "docker"),
-    type: "Deep Learning & Computer Vision",
-    screenshots: [],
-    pdf: "/technical-paper.pdf",
   },
   {
     slug: "soundtrack",
@@ -305,28 +289,6 @@ const projects: Project[] = [
       { label: "Video Editor", src: url("soundtrack4.webp") },
       { label: "Music Playlists", src: url("soundtrack5.webp") },
       { label: "Timeline", src: url("soundtrack6.webp") },
-    ],
-  },
-  {
-    slug: "PowerMap",
-    color: "#5e95e3",
-    description: `PowerMap serves as a tool for collecting vehicle data and using it to determine the best locations in a city to place EV chargers. Data collection is done using OpenCV powered by a TensorFlow car detection model. From there, we create heat maps to show the densities of cars at certain points. Using DBSCAN clustering, we identify clusters with high vehicle activity. Then, we use a greedy selection algorithm for ranking these clusters. The tool integrates Taipy and Google Maps for effective data visualization.`,
-    shortDescription:
-      "Tool for collecting vehicle data and using it to determine the best locations in a city to place EV chargers.",
-    links: [
-      { to: "https://github.com/DhushanK/Car-Density-Track", label: "GitHub" },
-      { to: "https://devpost.com/software/powermap", label: "Devpost" },
-    ],
-    logo: Assets.Rex,
-    name: "PowerMap",
-    period: { from: new Date() },
-    skills: getSkills("python", "scikit", "tensorflow", "opencv", "maps"),
-    type: "Computer Vision and ML",
-    screenshots: [
-      { label: "Upload", src: url("powermap1.jpg") },
-      { label: "Data Visualization", src: url("powermap2.jpg") },
-      { label: "Heat Map", src: url("powermap3.jpg") },
-      { label: "Stack", src: url("powermap4.jpg") },
     ],
   },
   {
@@ -396,151 +358,6 @@ const projects: Project[] = [
       { label: "Call Interface", src: url("omniverse1.webp") },
       { label: "Create Tutors", src: url("omniverse2.jpg") },
       { label: "Pipeline", src: url("omniverse3.jpg") },
-    ],
-  },
-  {
-    slug: "ambience",
-    color: "#5e95e3",
-    description: `By uploading your book or manga to the web app, you can generate a Spotify playlist that dynamically changes as the mood in the story changes. Leveraging Gemini's multi-modal capabilities and Spotify's API, Ambience is able to analyze the text and generate a playlist that fits the mood of the story.`,
-    shortDescription:
-      "Web app that allows users to find the perfect background music to accompany their books/manga.",
-    links: [
-      { to: "https://github.com/jshan9078/Ambience", label: "GitHub" },
-      { to: "https://devpost.com/software/ambience-z7qkds", label: "Devpost" },
-    ],
-    logo: Assets.Rex,
-    name: "Ambience",
-    period: { from: new Date() },
-    skills: getSkills("vertex", "js", "reactjs", "fastapi", "python"),
-    type: "AI & Full-Stack",
-    screenshots: [
-      { label: "Ambience", src: url("ambience1.jpg") },
-      { label: "Upload", src: url("ambience2.jpg") },
-      { label: "Reader", src: url("ambience3.jpg") },
-      { label: "Stack", src: url("ambience4.jpg") },
-    ],
-  },
-  {
-    slug: "InterView",
-    color: "#5e95e3",
-    description: `InterView is an AI-powered web app that helps HR departments train new recruiters by providing them with immediate feedback on their interviewing techniques. By processing interview audio in real-time, it identifies potential biases related to age, gender, or ethnic background. It then offers constructive feedback, guiding recruiters on how to conduct more equitable and effective interviews.`,
-    shortDescription:
-      "Web app that helps HR train recruiters to conduct more equitable and effective interviews.",
-    links: [
-      { to: "https://github.com/jshan9078/interviewapp", label: "GitHub" },
-      { to: "https://devpost.com/software/interview-7eugcy", label: "Devpost" },
-    ],
-    logo: Assets.Rex,
-    name: "InterView",
-    period: { from: new Date() },
-    skills: getSkills(
-      "gcp",
-      "js",
-      "reactjs",
-      "flask",
-      "python",
-      "redis",
-      "langchain",
-      "fastapi",
-      "vertex",
-    ),
-    type: "AI & Full-Stack",
-    screenshots: [
-      { label: "User Interface", src: url("interview1.jpg") },
-      { label: "Stack", src: url("interview2.jpg") },
-    ],
-  },
-  {
-    slug: "Telekinesis",
-    color: "#5e95e3",
-    description: `A recreation of Pac-Man and Flappy Bird without the use of a keyboard and solely hand gestures. The project connects various facets of programming and math. We used Python with Django for the backend including CRUD functionality, Taipy for the frontend, PyGame for general game logic, and OpenCV/TensorFlow/Mediapipe for hand gesture recognition.`,
-    shortDescription:
-      "A recreation of Pac-Man and Flappy Bird without the use of a keyboard and solely hand gestures.",
-    links: [
-      {
-        to: "https://github.com/TianYao12/Telekinesis/tree/JonathanBranch",
-        label: "GitHub",
-      },
-      { to: "https://devpost.com/software/telekinesis", label: "Devpost" },
-    ],
-    logo: Assets.Rex,
-    name: "Telekinesis",
-    period: { from: new Date() },
-    skills: getSkills("django", "opencv", "python", "tensorflow"),
-    type: "Computer Vision, ML, Game Dev",
-    screenshots: [
-      { label: "Usage", src: url("telekinesis.jpg") },
-      { label: "Pac-Man", src: url("telekinesis2.jpg") },
-      { label: "Flappy Bird", src: url("telekinesis3.jpg") },
-    ],
-  },
-  {
-    slug: "Serenity",
-    color: "#5e95e3",
-    description: `Serenity is a Chrome extension for teachers to control speech speed during lessons. Students can also use Serenity as a practice tool. When you hit the start button, it records you using the microphone and shows a live transcription. Every time you take a pause, the speed of speech updates and provides cues on if you should slow down or keep going. You can stop recording by verbally stating "stop recording".`,
-    shortDescription:
-      "Chrome extension for teachers to control speech speed during lessons. Students can also use Serenity as a practice tool.",
-    links: [
-      { to: "https://github.com/jshan9078/Serenity", label: "GitHub" },
-      { to: "https://devpost.com/software/serenity-i3aont", label: "Devpost" },
-    ],
-    logo: Assets.Rex,
-    name: "Serenity",
-    period: { from: new Date() },
-    skills: getSkills("html", "js", "css", "llm"),
-    type: "AI & Chrome Extensions",
-    screenshots: [
-      { label: "Usage", src: url("serenity1.jpg") },
-      { label: "Usage", src: url("serenity2.jpg") },
-      { label: "Usage", src: url("serenity3.jpg") },
-    ],
-  },
-  {
-    slug: "friended",
-    color: "#5e95e3",
-    description: `The front end was designed using Next, TypeScript and Tailwind CSS. Moreover, the website was first designed in Figma before implementation. The backend was designed using Supabase. We chose Supabase for its low-latency and its support for embeddings. We used web scrapers to scrape data from LinkedIn and Devpost. This data was then embedded using OpenAI's embedding tool. Then, PostgreSQL was used to apply cosine similarity to determine how closely related two people were through the use of pgvector.`,
-    shortDescription:
-      "Web app that is a vector-based search engine to find teammates at hackathons similar to you.",
-    links: [
-      {
-        to: "https://github.com/Adam-Omarali/friended/tree/final-stretch",
-        label: "GitHub",
-      },
-      { to: "https://devpost.com/software/friended", label: "Devpost" },
-    ],
-    logo: Assets.Rex,
-    name: "friended.",
-    period: { from: new Date() },
-    skills: getSkills("ts", "supabase", "PostgreSQL", "next", "llm", "reactjs"),
-    type: "Full-Stack and AI",
-    screenshots: [
-      { label: "Pipeline", src: url("friended1.webp") },
-      { label: "Recommendations", src: url("friended2.jpg") },
-      { label: "Profile", src: url("friended3.jpg") },
-    ],
-  },
-  {
-    slug: "grocery",
-    color: "#5e95e3",
-    description: `Our product takes your list of grocery items and searches an automatically generated database of deals and prices at numerous stores. We collect this data by collecting prices from grocery store websites and couponing websites. We show you the best way to purchase items from stores nearby your postal code, choosing the best deals per item, and algorithmically determining a fast way to make your grocery run.`,
-    shortDescription:
-      "A website for users to find discounts at their local grocery stores and to determine their most cost-effective and time-efficient shopping trip.",
-    links: [
-      { to: "https://github.com/patrick-gu/htv8", label: "GitHub" },
-      {
-        to: "https://devpost.com/software/grocery-run-jzobac",
-        label: "Devpost",
-      },
-    ],
-    logo: Assets.Rex,
-    name: "Grocery Run",
-    period: { from: new Date() },
-    skills: getSkills("js", "reactjs", "fastapi", "python", "maps"),
-    type: "Full-Stack and Data Analytics",
-    screenshots: [
-      { label: "Optimizing Costs", src: url("grocery1.jpg") },
-      { label: "Visualization", src: url("grocery2.jpg") },
-      { label: "Find Sales", src: url("grocery3.jpg") },
     ],
   },
 ];
