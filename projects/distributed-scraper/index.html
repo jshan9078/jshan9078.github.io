@@ -5,14 +5,14 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain text version" />
-    <title>Distributed Scraper</title>
+    <title>Distributed Scraper | Jonathan Shanmuganantham</title>
 
     <!-- og:start -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Jonathan Shanmuganantham" />
     <meta property="og:title" content="Distributed Scraper" />
     <meta property="og:description" content="Multi-purpose distributed web scraping framework on Google Kubernetes Engine with PostgreSQL work queue coordination; deployed via Terraform." />
-    <meta property="og:url" content="https://jshan9078.github.io/projects/distributed-scraper" />
+    <meta property="og:url" content="https://jshan9078.github.io/projects/distributed-scraper/" />
     <meta property="og:image" content="https://jshan9078.github.io/og/distributed-scraper.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -21,6 +21,10 @@
     <meta name="twitter:description" content="Multi-purpose distributed web scraping framework on Google Kubernetes Engine with PostgreSQL work queue coordination; deployed via Terraform." />
     <meta name="twitter:image" content="https://jshan9078.github.io/og/distributed-scraper.png" />
     <!-- og:end -->
+    <meta name="description" content="Multi-purpose distributed web scraping framework on Google Kubernetes Engine with PostgreSQL work queue coordination; deployed via Terraform." />
+    <meta name="author" content="Jonathan Shanmuganantham" />
+    <link rel="canonical" href="https://jshan9078.github.io/projects/distributed-scraper/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Distributed Scraper","description":"Multi-purpose distributed web scraping framework on Google Kubernetes Engine with PostgreSQL work queue coordination; deployed via Terraform.","url":"https://jshan9078.github.io/projects/distributed-scraper/","image":"https://jshan9078.github.io/og/distributed-scraper.png","author":{"@type":"Person","@id":"https://jshan9078.github.io/#person","name":"Jonathan Shanmuganantham","url":"https://jshan9078.github.io/","sameAs":["https://github.com/jshan9078","https://www.linkedin.com/in/jonathanshan1/","https://x.com/jshan9078"]}}</script>
     <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <script>
       window.MathJax = {
@@ -39,10 +43,21 @@
     <script type="importmap">
       { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
     </script>
-    <script type="module" crossorigin src="/assets/index-Cx5OP0Px.js"></script>
+    <script type="module" crossorigin src="/assets/index-BCSvm0vg.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CG8S9P8F.css">
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+<p><a href="/">Jonathan Shanmuganantham</a></p>
+<h1>Distributed Scraper</h1>
+<p>A multi-purpose distributed web scraping framework deployed on Google Kubernetes Engine (GKE) using Terraform. It orchestrates multiple scraper pods to efficiently collect high-resolution Pokemon card images from PSA, utilizing a PostgreSQL-backed work queue for coordination and preventing race conditions.</p>
+<h3>Technical Details</h3>
+<p><strong>Infrastructure</strong>: Full GitOps deployment using Terraform to provision GKE clusters, Cloud SQL instances, GCS buckets, and VPC networking.</p>
+<p><strong>Orchestration</strong>: Uses Kubernetes to manage distributed scraper pods, with autoscaling capabilities to handle workload demands.</p>
+<p><strong>Coordination</strong>: Implements a custom work queue state machine in PostgreSQL, using atomic <code>FOR UPDATE SKIP LOCKED</code> operations to ensure no two pods process the same certificate simultaneously.</p>
+<p><strong>Data Pipeline</strong>: Selenium and BeautifulSoup for scraping, Pillow for image processing (cropping/optimization), and direct upload to Google Cloud Storage.</p>
+<p><a href="https://github.com/jshan9078/DistributedScraper">GitHub</a></p>
+</noscript>
   </body>
 </html>

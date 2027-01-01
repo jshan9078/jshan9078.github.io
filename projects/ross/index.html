@@ -5,14 +5,14 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain text version" />
-    <title>ROSS</title>
+    <title>ROSS | Jonathan Shanmuganantham</title>
 
     <!-- og:start -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Jonathan Shanmuganantham" />
     <meta property="og:title" content="ROSS" />
     <meta property="og:description" content="ROSS makes visual art accessible to those with visual impairments by bridging visual ideas with touch, temperature and sound. Winner at Hack the North 2025." />
-    <meta property="og:url" content="https://jshan9078.github.io/projects/ross" />
+    <meta property="og:url" content="https://jshan9078.github.io/projects/ross/" />
     <meta property="og:image" content="https://jshan9078.github.io/og/ross.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -21,6 +21,10 @@
     <meta name="twitter:description" content="ROSS makes visual art accessible to those with visual impairments by bridging visual ideas with touch, temperature and sound. Winner at Hack the North 2025." />
     <meta name="twitter:image" content="https://jshan9078.github.io/og/ross.png" />
     <!-- og:end -->
+    <meta name="description" content="ROSS makes visual art accessible to those with visual impairments by bridging visual ideas with touch, temperature and sound. Winner at Hack the North 2025." />
+    <meta name="author" content="Jonathan Shanmuganantham" />
+    <link rel="canonical" href="https://jshan9078.github.io/projects/ross/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"ROSS","description":"ROSS makes visual art accessible to those with visual impairments by bridging visual ideas with touch, temperature and sound. Winner at Hack the North 2025.","url":"https://jshan9078.github.io/projects/ross/","image":"https://jshan9078.github.io/og/ross.png","author":{"@type":"Person","@id":"https://jshan9078.github.io/#person","name":"Jonathan Shanmuganantham","url":"https://jshan9078.github.io/","sameAs":["https://github.com/jshan9078","https://www.linkedin.com/in/jonathanshan1/","https://x.com/jshan9078"]}}</script>
     <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <script>
       window.MathJax = {
@@ -39,10 +43,24 @@
     <script type="importmap">
       { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
     </script>
-    <script type="module" crossorigin src="/assets/index-Cx5OP0Px.js"></script>
+    <script type="module" crossorigin src="/assets/index-BCSvm0vg.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CG8S9P8F.css">
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+<p><a href="/">Jonathan Shanmuganantham</a></p>
+<h1>ROSS</h1>
+<p>ROSS makes visual art accessible to those with visual impairments. We use computer vision to segment paintings/photographs and then apply mathematical procedures to turn those segments into vectors the robot can follow. We also added narration as the robot draws on the user&#x27;s palm and music generation powered by multimodal sentiment analysis.</p>
+<h3>Technical Details</h3>
+<p><strong>Segmentation</strong>: We input an image into Meta SAM (Segment Anything Model) to isolate meaningful elements (e.g., trees, people).</p>
+<p><strong>Path Planning</strong>: For each mask, we generate a simplified stroke outline and convert detected strokes into intelligent graph structures that understand connectivity and optimal traversal.</p>
+<p><strong>Vectorization</strong>: Pixel-based stroke data is transformed into smooth mathematical curves using algorithms like Ramer-Douglas-Peucker simplification.</p>
+<p><strong>Calibration</strong>: Digital coordinates are converted into real-world millimeter measurements with 1mm spacing accuracy.</p>
+<p><strong>Feedback</strong>: Parts of the painting are categorized as warm or cool based on color proximity to red or blue. A two-axis robot draws with two brushes: one with a heated resistor (warm) and one with alcohol/hand sanitizer (cold) to convey color via temperature.</p>
+<p><strong>Hardware Control</strong>: Numerical outputs are fed to an Arduino to control the hardware.</p>
+<p><strong>Narration</strong>: While painting, relevant music is generated based on sentiment, along with a Bob Ross voiceover using a fine-tuned HuggingFace model.</p>
+<p><a href="https://github.com/FowlFarmer/HTN2025">GitHub</a> <a href="https://devpost.com/software/ross-42pnvi">Devpost</a></p>
+</noscript>
   </body>
 </html>

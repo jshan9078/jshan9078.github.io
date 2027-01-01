@@ -5,14 +5,14 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain text version" />
-    <title>ZeraBench</title>
+    <title>ZeraBench | Jonathan Shanmuganantham</title>
 
     <!-- og:start -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Jonathan Shanmuganantham" />
     <meta property="og:title" content="ZeraBench" />
     <meta property="og:description" content="A live price forecasting benchmark for Pokemon cards, comparing time-series models (LoRA and full fine-tuning) with gradient-boosted decision trees." />
-    <meta property="og:url" content="https://jshan9078.github.io/projects/zera-bench" />
+    <meta property="og:url" content="https://jshan9078.github.io/projects/zera-bench/" />
     <meta property="og:image" content="https://jshan9078.github.io/og/zera-bench.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -21,6 +21,10 @@
     <meta name="twitter:description" content="A live price forecasting benchmark for Pokemon cards, comparing time-series models (LoRA and full fine-tuning) with gradient-boosted decision trees." />
     <meta name="twitter:image" content="https://jshan9078.github.io/og/zera-bench.png" />
     <!-- og:end -->
+    <meta name="description" content="A live price forecasting benchmark for Pokemon cards, comparing time-series models (LoRA and full fine-tuning) with gradient-boosted decision trees." />
+    <meta name="author" content="Jonathan Shanmuganantham" />
+    <link rel="canonical" href="https://jshan9078.github.io/projects/zera-bench/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"ZeraBench","description":"A live price forecasting benchmark for Pokemon cards, comparing time-series models (LoRA and full fine-tuning) with gradient-boosted decision trees.","url":"https://jshan9078.github.io/projects/zera-bench/","image":"https://jshan9078.github.io/og/zera-bench.png","author":{"@type":"Person","@id":"https://jshan9078.github.io/#person","name":"Jonathan Shanmuganantham","url":"https://jshan9078.github.io/","sameAs":["https://github.com/jshan9078","https://www.linkedin.com/in/jonathanshan1/","https://x.com/jshan9078"]}}</script>
     <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <script>
       window.MathJax = {
@@ -39,10 +43,32 @@
     <script type="importmap">
       { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
     </script>
-    <script type="module" crossorigin src="/assets/index-Cx5OP0Px.js"></script>
+    <script type="module" crossorigin src="/assets/index-BCSvm0vg.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CG8S9P8F.css">
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+<p><a href="/">Jonathan Shanmuganantham</a></p>
+<h1>ZeraBench</h1>
+<link rel="preload" as="image" href="/logos/zerabench_mew-ex-2026-10-18.webp"/><link rel="preload" as="image" href="/logos/zerabench_over-time-2026-10-18.webp"/><p>ZeraBench is a live forecasting contest on <a href="https://zera.cards">Zera</a>, a Pokemon TCG market tracker. Every night five methods predict the price of every card and sealed product worth $10 or more (about 15,000 products) 7, 30 and 90 days ahead. Each forecast is a range (10th, 50th and 90th percentile), and when the date arrives it is scored against the real price. The leaderboard is public and updates every night.</p>
+<p><img src="/logos/zerabench_mew-ex-2026-10-18.webp" alt="Mew ex 053: its price (white), each model&#x27;s forecasts made one month earlier (dashed), and today&#x27;s forecasts with their ranges"/></p>
+<h3>Models Evaluated</h3>
+<p><strong>No change</strong>: the price stays where it is, with a range from how far prices moved over the past year. Every other method is measured against it.</p>
+<p><strong>LightGBM</strong>: gradient-boosted trees on 49 inputs (recent returns, volatility, mean reversion, set-level and market-level movement), retrained from scratch every night. 9 models: 3 horizons x 3 percentiles.</p>
+<p><strong>TimesFM 2.5, fine-tuned</strong>: Google&#x27;s 200M-parameter time-series foundation model with a LoRA adapter trained weekly on Zera prices.</p>
+<p><strong>TimesFM 2.5, as published</strong>: the same model with no adapter, the control that shows what fine-tuning adds.</p>
+<p><strong>Chronos-2, fine-tuned</strong>: Amazon&#x27;s 120M-parameter model, fully fine-tuned weekly. It is the only method that reads several series at once: each product together with its set index and the market index.</p>
+<h3>Key Findings</h3>
+<p><strong>Trees win</strong>: over 101 weeks and every product, LightGBM beats &quot;no change&quot; by 11%, 13% and 15% pinball loss at 7, 30 and 90 days. Chronos-2 is second at 1 month (6% better than &quot;no change&quot;), just ahead of fine-tuned TimesFM (3%).</p>
+<p><img src="/logos/zerabench_over-time-2026-10-18.webp" alt="Each model&#x27;s 30-day pinball loss improvement over &quot;no change&quot;, per weekly origin"/></p>
+<p><strong>Fine-tuning is what makes foundation models usable</strong>: TimesFM as published is 10% to 31% worse than &quot;no change&quot;. Fine-tuned, it beats &quot;no change&quot; at 1 week and 1 month.</p>
+<p><strong>Training horizon matters more than expected</strong>: training both foundation models on a 30-day loss (instead of 14 or 90 days) gave the best results at every horizon, including 90 days. A short loss teaches them to forecast flat, and a 30-day loss teaches the drift and the widening range.</p>
+<h3>Technical Details</h3>
+<p><strong>Evaluation</strong>: pinball loss and range coverage per horizon. Before live scores arrive, the leaderboard uses a rebuilt history: at each of 101 weekly dates, every trained model was trained again on the prices up to that date, then forecast every product, so no model forecasts with a staler model than the others. Model choices were made on development periods and checked once on held-out periods, with seed noise measured by repeating each run three times.</p>
+<p><strong>Experiments</strong>: an overnight hill-climb over LightGBM inputs, XGBoost, CatBoost, statistical baselines, TimesFM history lengths and Chronos-2 covariates and loss horizons, run on AWS GPU and 64-core CPU machines.</p>
+<p><strong>Infrastructure</strong>: the nightly job runs on an Oracle Cloud VM (about 2 hours on two CPU cores at the lowest priority, next to the live API). A weekly AWS g5 job retrains both foundation models from prices the VM uploads to S3, then shuts itself down. Forecasts and scores live in PostgreSQL on AWS RDS and are served by a Hono API to a Vue front end on Cloudflare Pages.</p>
+<p><a href="https://zera.cards/forecast">Live Leaderboard</a></p>
+</noscript>
   </body>
 </html>

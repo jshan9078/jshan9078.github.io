@@ -5,14 +5,14 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain text version" />
-    <title>SoundTrack</title>
+    <title>SoundTrack | Jonathan Shanmuganantham</title>
 
     <!-- og:start -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Jonathan Shanmuganantham" />
     <meta property="og:title" content="SoundTrack" />
     <meta property="og:description" content="Backend and infra for smart glasses that choose music based on your mood (EEG data) and surroundings (via camera) powered by multimodal LLMs." />
-    <meta property="og:url" content="https://jshan9078.github.io/projects/soundtrack" />
+    <meta property="og:url" content="https://jshan9078.github.io/projects/soundtrack/" />
     <meta property="og:image" content="https://jshan9078.github.io/og/soundtrack.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -21,6 +21,10 @@
     <meta name="twitter:description" content="Backend and infra for smart glasses that choose music based on your mood (EEG data) and surroundings (via camera) powered by multimodal LLMs." />
     <meta name="twitter:image" content="https://jshan9078.github.io/og/soundtrack.png" />
     <!-- og:end -->
+    <meta name="description" content="Backend and infra for smart glasses that choose music based on your mood (EEG data) and surroundings (via camera) powered by multimodal LLMs." />
+    <meta name="author" content="Jonathan Shanmuganantham" />
+    <link rel="canonical" href="https://jshan9078.github.io/projects/soundtrack/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"SoundTrack","description":"Backend and infra for smart glasses that choose music based on your mood (EEG data) and surroundings (via camera) powered by multimodal LLMs.","url":"https://jshan9078.github.io/projects/soundtrack/","image":"https://jshan9078.github.io/og/soundtrack.png","author":{"@type":"Person","@id":"https://jshan9078.github.io/#person","name":"Jonathan Shanmuganantham","url":"https://jshan9078.github.io/","sameAs":["https://github.com/jshan9078","https://www.linkedin.com/in/jonathanshan1/","https://x.com/jshan9078"]}}</script>
     <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <script>
       window.MathJax = {
@@ -39,10 +43,22 @@
     <script type="importmap">
       { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
     </script>
-    <script type="module" crossorigin src="/assets/index-Cx5OP0Px.js"></script>
+    <script type="module" crossorigin src="/assets/index-BCSvm0vg.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CG8S9P8F.css">
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+<p><a href="/">Jonathan Shanmuganantham</a></p>
+<h1>SoundTrack</h1>
+<p>SoundTrack utilizes biomedical data (e.g. EEG, ECG) to ascertain a user&#x27;s mood and emotions. It captures images and occasional video clips of the user&#x27;s surroundings, analyzing them to determine the context. Using this information, it selects and generates music in real-time, adapting the soundtrack to match the user&#x27;s emotional state and environment.</p>
+<h3>Technical Details</h3>
+<p><strong>Data Capture</strong>: Images and video clips are captured periodically using the device&#x27;s camera. Biomedical data is collected using appropriate sensors.</p>
+<p><strong>Signal Processing</strong>: Biomedical data is processed to convert it to the frequency domain and obtain Power Spectral Density (PSD) data. PSD data and location data are attributed to specific emotions/moods using machine learning models.</p>
+<p><strong>Music Selection</strong>: Images are processed using Gemini to extract information about the scene. The extracted information, along with user song preferences and mood derived from biomedical data, is fed into Gemini 2.5 to generate song recommendations. Spotify API is used to fetch and play the recommended songs.</p>
+<p><strong>Video Generation</strong>: Python processing is used to stitch together pairs of images and audio. Basic transitions are used for video clips to create a seamless montage. Lyria is used to generate background music based on the overall theme of the video.</p>
+<p><strong>Backend</strong>: Built using Python and FastAPI, providing a robust and scalable framework. Data is ingested using Firebase to handle real-time and batch data. FFmpeg is used to stitch together the images and video.</p>
+<p><a href="https://github.com/jshan9078/SoundTrack">GitHub</a> <a href="https://devpost.com/software/soundtrack-nydh19">Devpost</a></p>
+</noscript>
   </body>
 </html>

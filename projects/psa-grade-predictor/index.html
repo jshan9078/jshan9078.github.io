@@ -5,14 +5,14 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain text version" />
-    <title>PSA Grade Estimator</title>
+    <title>PSA Grade Estimator | Jonathan Shanmuganantham</title>
 
     <!-- og:start -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Jonathan Shanmuganantham" />
     <meta property="og:title" content="PSA Grade Estimator" />
     <meta property="og:description" content="A deep learning model for automated PSA card grading using an asymmetric dual-branch CNN and ordinal regression." />
-    <meta property="og:url" content="https://jshan9078.github.io/projects/psa-grade-predictor" />
+    <meta property="og:url" content="https://jshan9078.github.io/projects/psa-grade-predictor/" />
     <meta property="og:image" content="https://jshan9078.github.io/og/psa-grade-predictor.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -21,6 +21,10 @@
     <meta name="twitter:description" content="A deep learning model for automated PSA card grading using an asymmetric dual-branch CNN and ordinal regression." />
     <meta name="twitter:image" content="https://jshan9078.github.io/og/psa-grade-predictor.png" />
     <!-- og:end -->
+    <meta name="description" content="A deep learning model for automated PSA card grading using an asymmetric dual-branch CNN and ordinal regression." />
+    <meta name="author" content="Jonathan Shanmuganantham" />
+    <link rel="canonical" href="https://jshan9078.github.io/projects/psa-grade-predictor/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"PSA Grade Estimator","description":"A deep learning model for automated PSA card grading using an asymmetric dual-branch CNN and ordinal regression.","url":"https://jshan9078.github.io/projects/psa-grade-predictor/","image":"https://jshan9078.github.io/og/psa-grade-predictor.png","author":{"@type":"Person","@id":"https://jshan9078.github.io/#person","name":"Jonathan Shanmuganantham","url":"https://jshan9078.github.io/","sameAs":["https://github.com/jshan9078","https://www.linkedin.com/in/jonathanshan1/","https://x.com/jshan9078"]}}</script>
     <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <script>
       window.MathJax = {
@@ -39,10 +43,27 @@
     <script type="importmap">
       { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
     </script>
-    <script type="module" crossorigin src="/assets/index-Cx5OP0Px.js"></script>
+    <script type="module" crossorigin src="/assets/index-BCSvm0vg.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CG8S9P8F.css">
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+<p><a href="/">Jonathan Shanmuganantham</a></p>
+<h1>PSA Grade Estimator</h1>
+<p>This project uses computer vision to predict PSA (Professional Sports Authenticator) grades (1-10) for collectible cards by analyzing both front and back images. The model achieves a <strong>0.84 Quadratic Weighted Kappa (QWK)</strong> on validation data (0.90 QWK on training) using CORAL ordinal regression, delivering a 55% loss reduction and 86% less overfitting compared to standard classification baselines.</p>
+<h3>Technical Details</h3>
+<p><strong>Asymmetric Architecture</strong>: Dual-branch CNN layout optimizing capacity distribution: a ResNet-18 encoder (11M params) for front scans and a ResNet-34 encoder (21M params) for back scans, totaling 32M parameters. Input images are standardized at 384x384.</p>
+<p><strong>Ordinal Loss Formulation</strong>: Consistent Rank Logits (CORAL) ordinal regression, augmented with custom auxiliary objectives: physical border edge damage detector loss and artwork centering alignment loss.</p>
+<p><strong>Optimized Preprocessing</strong>: Converts raw scans to the LAB color space, applying Contrast Limited Adaptive Histogram Equalization (CLAHE), Sobel gradients, and Laplacian filters. Reimplemented in OpenCV for a 10-50x preprocessing speedup.</p>
+<p><strong>Training</strong>:</p>
+<ul>
+<li><strong>Hardware</strong>: 1x NVIDIA Tesla T4 GPU (16 GB VRAM) on GCP Vertex AI n1-standard-8</li>
+<li><strong>Optimization &amp; Loss</strong>: CORAL ordinal regression loss, AdamW optimizer, learning rate of 3e-4 (ReduceLROnPlateau), batch size of 16</li>
+<li><strong>Regularization</strong>: Dropout of 0.25 and weight decay of 2e-4</li>
+<li><strong>Configuration</strong>: 50 epochs, 384×384 image size</li>
+</ul>
+<p><a href="https://github.com/jshan9078/PSAGradePredictor">GitHub</a></p>
+</noscript>
   </body>
 </html>

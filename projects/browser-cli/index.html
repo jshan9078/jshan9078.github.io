@@ -5,14 +5,14 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain text version" />
-    <title>Browser Automation CLI</title>
+    <title>Browser Automation CLI | Jonathan Shanmuganantham</title>
 
     <!-- og:start -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Jonathan Shanmuganantham" />
     <meta property="og:title" content="Browser Automation CLI" />
     <meta property="og:description" content="A Rust browser automation daemon and CLI providing persistent, authenticated web sessions and token-efficient page snapshots for coding agents." />
-    <meta property="og:url" content="https://jshan9078.github.io/projects/browser-cli" />
+    <meta property="og:url" content="https://jshan9078.github.io/projects/browser-cli/" />
     <meta property="og:image" content="https://jshan9078.github.io/og/browser-cli.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -21,6 +21,10 @@
     <meta name="twitter:description" content="A Rust browser automation daemon and CLI providing persistent, authenticated web sessions and token-efficient page snapshots for coding agents." />
     <meta name="twitter:image" content="https://jshan9078.github.io/og/browser-cli.png" />
     <!-- og:end -->
+    <meta name="description" content="A Rust browser automation daemon and CLI providing persistent, authenticated web sessions and token-efficient page snapshots for coding agents." />
+    <meta name="author" content="Jonathan Shanmuganantham" />
+    <link rel="canonical" href="https://jshan9078.github.io/projects/browser-cli/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Browser Automation CLI","description":"A Rust browser automation daemon and CLI providing persistent, authenticated web sessions and token-efficient page snapshots for coding agents.","url":"https://jshan9078.github.io/projects/browser-cli/","image":"https://jshan9078.github.io/og/browser-cli.png","author":{"@type":"Person","@id":"https://jshan9078.github.io/#person","name":"Jonathan Shanmuganantham","url":"https://jshan9078.github.io/","sameAs":["https://github.com/jshan9078","https://www.linkedin.com/in/jonathanshan1/","https://x.com/jshan9078"]}}</script>
     <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <script>
       window.MathJax = {
@@ -39,10 +43,21 @@
     <script type="importmap">
       { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
     </script>
-    <script type="module" crossorigin src="/assets/index-Cx5OP0Px.js"></script>
+    <script type="module" crossorigin src="/assets/index-BCSvm0vg.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CG8S9P8F.css">
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+<p><a href="/">Jonathan Shanmuganantham</a></p>
+<h1>Browser Automation CLI</h1>
+<p>A self-hosted browser automation daemon and CLI client built for LLM coding agents. It provides persistent, authenticated web sessions that agents control through standard subprocess commands (<code>navigate</code>, <code>snapshot</code>, <code>click</code>, <code>type</code>, <code>screenshot</code>) without requiring MCP servers, browser extensions, or framework-specific SDKs.</p>
+<h3>Technical Details</h3>
+<p><strong>Rust Daemon &amp; Protocol</strong>: Built entirely in Rust, driving Chrome for Testing directly over WebSocket connections via raw Chrome DevTools Protocol (CDP). Eliminates Node and Python runtime overhead, dropping per-command latency from 40ms to 2ms and baseline daemon memory consumption by ~90MB. The client communicates with the daemon over a JSON-based Unix domain socket.</p>
+<p><strong>Persistent Auth &amp; Session Lifecycle</strong>: Runs headless by default for agent operations, spawning headed Chromium windows only when a user needs to complete interactive logins. Cookies, local storage, and session tokens persist across agent turns and daemon restarts. Inactive browser targets are automatically frozen and hibernated to disk, reducing idle resource footprint during long-running tasks.</p>
+<p><strong>Compact Accessibility Snapshots</strong>: Generates filtered accessibility tree snapshots containing only visible, actionable elements across nested iframes and shadow DOM boundaries. Assigns stable numeric references per element, reducing context consumption from ~6,700 tokens (raw DOM dump) to ~245 tokens on standard pages. Rejects ambiguous selectors to avoid misclicks.</p>
+<p><strong>Packaging &amp; Distribution</strong>: Distributed as prebuilt binary wheels for Linux and macOS (x86_64 and ARM64) on PyPI. A single <code>browser install skill</code> command installs the bundled <code>SKILL.md</code> into major agent harnesses (Claude Code, Codex, OpenCode) for seamless integration.</p>
+<p><a href="https://github.com/jshan9078/browser-automation-cli">GitHub</a> <a href="https://pypi.org/project/browser-automation-cli/">PyPI</a></p>
+</noscript>
   </body>
 </html>

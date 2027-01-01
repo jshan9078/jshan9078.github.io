@@ -5,14 +5,14 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain text version" />
-    <title>SLMs and the Future</title>
+    <title>SLMs and the Future | Jonathan Shanmuganantham</title>
 
     <!-- og:start -->
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Jonathan Shanmuganantham" />
     <meta property="og:title" content="SLMs and the Future" />
     <meta property="og:description" content="An analysis of Small Language Models, their optimization techniques, advantages, and why specialized models represent the future of sustainable AI." />
-    <meta property="og:url" content="https://jshan9078.github.io/blog/slms-and-the-future" />
+    <meta property="og:url" content="https://jshan9078.github.io/blog/slms-and-the-future/" />
     <meta property="og:image" content="https://jshan9078.github.io/og/slms-and-the-future.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -21,6 +21,10 @@
     <meta name="twitter:description" content="An analysis of Small Language Models, their optimization techniques, advantages, and why specialized models represent the future of sustainable AI." />
     <meta name="twitter:image" content="https://jshan9078.github.io/og/slms-and-the-future.png" />
     <!-- og:end -->
+    <meta name="description" content="An analysis of Small Language Models, their optimization techniques, advantages, and why specialized models represent the future of sustainable AI." />
+    <meta name="author" content="Jonathan Shanmuganantham" />
+    <link rel="canonical" href="https://jshan9078.github.io/blog/slms-and-the-future/" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"SLMs and the Future","description":"An analysis of Small Language Models, their optimization techniques, advantages, and why specialized models represent the future of sustainable AI.","url":"https://jshan9078.github.io/blog/slms-and-the-future/","image":"https://jshan9078.github.io/og/slms-and-the-future.png","datePublished":"2026-06-17","author":{"@type":"Person","@id":"https://jshan9078.github.io/#person","name":"Jonathan Shanmuganantham","url":"https://jshan9078.github.io/","sameAs":["https://github.com/jshan9078","https://www.linkedin.com/in/jonathanshan1/","https://x.com/jshan9078"]}}</script>
     <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <script>
       window.MathJax = {
@@ -39,10 +43,75 @@
     <script type="importmap">
       { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
     </script>
-    <script type="module" crossorigin src="/assets/index-Cx5OP0Px.js"></script>
+    <script type="module" crossorigin src="/assets/index-BCSvm0vg.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CG8S9P8F.css">
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+<p><a href="/">Jonathan Shanmuganantham</a></p>
+
+<h1>Small Language Models (SLMs) and the Future</h1>
+<p>Small Language Models (SLMs) are lightweight models designed to operate efficiently in resource-constrained environments, such as low-power/low-memory computers, smartphones, and embedded systems. While frontier Large Language Models (LLMs) typically range from hundreds of billions to even a trillion parameters, SLMs usually sit somewhere between 1B and 10B parameters. Note that there is no rigid boundary here, and a 10B parameter model is still quite substantial.</p>
+<hr/>
+<h3>How SLMs Are Made Small</h3>
+<p>SLMs achieve their compact size through three main optimization techniques:</p>
+<ul>
+<li><strong>Pruning</strong>: Removing less important weights and connections within the neural network.</li>
+<li><strong>Quantization</strong>: Reducing the numerical precision of the parameters (e.g., converting 16-bit floating-point weights to 8-bit or 4-bit integers).</li>
+<li><strong>Knowledge Distillation</strong>: Training a smaller &quot;student&quot; model on a carefully curated dataset generated or filtered by a larger, highly capable &quot;teacher&quot; model.</li>
+</ul>
+<hr/>
+<h3>Why Use SLMs?</h3>
+<ul>
+<li><strong>Significantly Lower Compute</strong>: Running these models requires far less computational power. You can easily run them locally on consumer hardware like an M1 MacBook. Google&#x27;s Gemma models, for example, have even been shown running directly on Pixel smartphones.</li>
+<li><strong>Data Privacy</strong>: Privacy is a massive advantage. Keeping models on-premise or entirely on-device means user prompts and generated outputs never leave the local environment or travel to cloud providers. This has profound implications for highly regulated fields like healthcare.</li>
+<li><strong>Faster Inference</strong>: Although hardware-dependent, smaller models generally deliver faster response times because the feed-forward pass through the neural network requires significantly fewer calculations.</li>
+<li><strong>Targeted Flexibility</strong>: These smaller models can be easily fine-tuned for narrow, highly focused tasks (e.g., structured data extraction or form-filling) that do not require broad world knowledge or complex multi-step reasoning.</li>
+</ul>
+<hr/>
+<h3>Current Limitations</h3>
+<p>These limitations represent the current state of the art; breakthroughs are occurring rapidly. For instance, Google&#x27;s <em>DiffusionGemma</em> optimized inference speeds, and Gemma 4 demonstrated remarkable intelligence relative to its size.</p>
+<p>However, several core challenges remain:</p>
+<ol>
+<li><strong>Poor Generalization</strong>: A small model fine-tuned for a specific task will perform poorly on unrelated tasks. They lack the broad, cross-domain capabilities of frontier LLMs.</li>
+<li><strong>Dataset Sensitivity</strong>: Because SLMs are trained on smaller datasets, any bias, noise, or skew in that data is amplified and heavily reflected in the model&#x27;s outputs.</li>
+<li><strong>Ambiguity Handling</strong>: With fewer parameters to map complex semantic relationships, SLMs struggle to resolve highly ambiguous prompts or reason through abstract concepts.</li>
+</ol>
+<hr/>
+<h3>Fine-Tuning SLMs</h3>
+<p>SLMs are typically customized using <strong>Supervised Fine-Tuning (SFT)</strong>, where the model is trained on labeled input-output pairs to master specific tasks.</p>
+<p>The primary approaches to SFT include:</p>
+<ul>
+<li><strong>Full Fine-Tuning</strong>: Retraining all parameters in the model. This is computationally intensive.</li>
+<li><strong>Parameter-Efficient Fine-Tuning (PEFT)</strong>: Fine-tuning only a small subset of parameters.
+<ul>
+<li><strong>LoRA (Low-Rank Adaptation)</strong>: Injects trainable rank decomposition matrices into the network layers.</li>
+<li><strong>Adapters</strong>: Injects small, trainable layers dynamically into the network while keeping the rest of the model frozen.</li>
+</ul>
+</li>
+</ul>
+<h4>Understanding LoRA</h4>
+<p>In traditional fine-tuning, you must compute gradients and update every single weight in the network. For a 7B parameter model, this is extremely heavy and resource-intensive for consumer hardware.</p>
+<p>LoRA works by freezing the original model weights ($W$) and injecting two small trainable matrices, $A$ and $B$, alongside them.</p>
+<p>For instance, if a layer&#x27;s weight matrix is dimensions $4096 \times 4096$, updating all of it requires adjusting $16,777,216$ values. By choosing a low rank $r$ (such as $8$ or $16$), LoRA factorizes the weight update matrix $\Delta W$ into two smaller matrices:</p>
+<ul>
+<li><strong>Matrix A</strong>: $4096 \times r$</li>
+<li><strong>Matrix B</strong>: $r \times 4096$</li>
+</ul>
+<p>For $r = 8$, this reduces the trainable parameter count to $(4096 \times 8) + (8 \times 4096) = 65,536$ parameters, representing a <strong>99.6% reduction</strong> in trainable weights.</p>
+<p>During inference, the output is calculated by combining the frozen weights and the low-rank adapters, where $x$ represents the input activation vector:
+$$\text{Output} = (W + \Delta W)x = Wx + B(Ax)$$</p>
+<p>While LoRA is a mathematical shortcut to optimize training, you still need to load the base 7B model weights into VRAM. A 14B parameter model stored in FP16 precision requires roughly 28GB of VRAM simply to fit the weights into memory before training even begins (calculated as $14 \times 10^9 \text{ parameters} \times 2 \text{ bytes/parameter} = 28 \times 10^9 \text{ bytes} \approx 28 \text{ GB}$).</p>
+<h4>QLoRA (Quantized Low-Rank Adaptation)</h4>
+<p>QLoRA addresses the memory bottleneck by quantizing the base model down to a 4-bit format (typically using a specialized data type called <em>NormalFloat4</em> or <em>NF4</em>). The adapters themselves are kept at 16-bit precision. This allows developers to fine-tune large models (like a 7B or 13B parameter model) on consumer-grade hardware, such as a single 24GB GPU or a Mac with unified memory, with minimal loss in accuracy.</p>
+<hr/>
+<h3>Why SLMs are Significant</h3>
+<p>If we have cloud-based access to massive frontier models like Claude 4.8 Opus or GPT-5.5, why invest in SLMs?</p>
+<p>As shown by companies like Uber, Microsoft, and Meta slowly rolling back frontier LLM usage, we know that these models are not sustainable in the long-run and are used for tasks where their intelligence is not even needed.</p>
+<p>The future points toward specialized networks of smaller, focused models rather than a single massive general intelligence model. In most professional settings, workers complete specific, repeatable tasks.</p>
+<p>This opens the door for <strong>hybrid routing architectures</strong>: a lightweight classifier router model analyzes incoming queries and routes them to specialized, local SLMs (or Expert Language Models) depending on the task domain. This makes agentic systems highly scalable and cost-effective. Scaling comes down to dropping in a new specialized SLM and updating the router&#x27;s classification prompt or the router itself.</p>
+
+</noscript>
   </body>
 </html>

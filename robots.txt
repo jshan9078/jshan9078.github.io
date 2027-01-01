@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jshan9078.github.io/sitemap.xml
